@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>السهم الصحراوي – Desert Arrow</title>
+  <rect width="512" height="512" rx="112" fill="#0A0B0D"/>
+  <circle cx="256" cy="256" r="205" fill="#15181E" stroke="#2B313D" stroke-width="14"/>
+  <polygon
+    points="256,64 388,408 256,332 124,408"
+    fill="#FF6B00"
+    stroke="#FFE0C2"
+    stroke-width="12"
+    stroke-linejoin="round"
+  />
+</svg>

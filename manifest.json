@@ -1,0 +1,21 @@
+{
+  "name": "السهم الصحراوي – Desert Arrow",
+  "short_name": "السهم الصحراوي – Desert Arrow",
+  "description": "السهم الصحراوي – Desert Arrow: تطبيق ملاحة عربي بسيط بالسهم والبوصلة وGPS الحقيقي، يعمل دون إنترنت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0B0D",
+  "theme_color": "#0A0B0D",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
