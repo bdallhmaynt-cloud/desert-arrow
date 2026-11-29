@@ -1,5 +1,6 @@
 // السهم الصحراوي – Desert Arrow (Service Worker)
-const CACHE_NAME = 'desert-arrow-v4';
+// v5: refresh the app shell so GitHub Pages updates are not hidden by an old cache.
+const CACHE_NAME = 'desert-arrow-v5';
 const APP_SHELL = [
   './',
   './index.html',
@@ -18,7 +19,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
       )
     )
   );
@@ -30,36 +31,54 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // مربعات خرائط OpenStreetMap تُجلب من الإنترنت فقط
-  if (url.hostname.includes('tile.openstreetmap.org')) {
-    return;
-  }
+  // OpenStreetMap tiles always come directly from the network.
+  if (url.hostname.includes('tile.openstreetmap.org')) return;
 
-  // مكتبة Leaflet للخريطة: من الشبكة أولاً وتُحفظ فقط إذا نجحت الاستجابة (res.ok)
+  // Leaflet library: network first, with cached fallback for offline use.
   if (url.hostname.includes('unpkg.com')) {
     event.respondWith(
       fetch(event.request)
-        .then((res) => {
-          if (res && res.ok) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+        .then((response) => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy))
+            );
           }
-          return res;
+          return response;
         })
         .catch(() => caches.match(event.request))
     );
     return;
   }
 
-  // طلبات فتح التطبيق: من الكاش لضمان العمل الفوري دون إنترنت
+  // App navigation: network first so a newly published index.html is shown.
   if (event.request.mode === 'navigate') {
-    event.respondWith(
-      caches.match('./index.html').then((cached) => cached || fetch(event.request))
-    );
+    event.respondWith((async () => {
+      const indexUrl = new URL('./index.html', self.location).href;
+      try {
+        const freshRequest = new Request(event.request, { cache: 'no-store' });
+        const response = await fetch(freshRequest);
+        if (response && response.ok) {
+          const copy = response.clone();
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => cache.put(indexUrl, copy))
+          );
+        }
+        return response;
+      } catch (error) {
+        const cached = await caches.match(indexUrl);
+        if (cached) return cached;
+        return new Response('التطبيق غير متاح حالياً دون اتصال بالإنترنت.', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      }
+    })());
     return;
   }
 
-  // ملفات التطبيق الأساسية: من الكاش أولاً
+  // Other app assets: cache first for offline support.
   event.respondWith(
     caches.match(event.request).then((cached) => cached || fetch(event.request))
   );
