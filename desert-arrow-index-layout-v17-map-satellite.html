@@ -1,0 +1,3759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0B0D" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="السهم الصحراوي – Desert Arrow" />
+  <meta name="application-name" content="السهم الصحراوي – Desert Arrow" />
+  <title>السهم الصحراوي – Desert Arrow</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    :root {
+      --bg: #0A0B0D;
+      --surface: #15181E;
+      --surface-2: #1E222B;
+      --border: #2B313D;
+      --text: #FFFFFF;
+      --text-muted: #A9B2C1;
+      --orange: #FF6B00;
+      --orange-bright: #FF8C24;
+      --orange-soft: rgba(255, 107, 0, 0.14);
+      --green: #22C55E;
+      --green-soft: rgba(34, 197, 94, 0.15);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --red: #EF4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --nav-height: 76px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Noto Sans Arabic', 'Tahoma', 'Segoe UI', Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+    }
+
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 900;
+      font-size: 0.96rem;
+      line-height: 1.3;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 10px var(--orange);
+      flex-shrink: 0;
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pill.ok {
+      background: var(--green-soft);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #86EFAC;
+    }
+
+    .pill.warn {
+      background: var(--amber-soft);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+    }
+
+    .pill.err {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #FCA5A5;
+    }
+
+    .https-warning {
+      display: none;
+      background: var(--red-soft);
+      border-bottom: 1px solid rgba(239, 68, 68, 0.5);
+      color: #FECACA;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    .https-warning.show {
+      display: block;
+    }
+
+    .view {
+      display: none;
+      flex: 1;
+      padding: 12px 14px 20px;
+      max-width: 680px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .view.active {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .view-map.active {
+      padding: 0;
+      max-width: 100%;
+      gap: 0;
+      min-height: calc(100dvh - 60px - var(--nav-height) - env(safe-area-inset-bottom));
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.08s ease, background 0.15s ease;
+      text-align: center;
+      width: 100%;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      border-color: var(--orange-bright);
+      color: #000000;
+    }
+
+    .btn-outline-orange {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      color: #FFB070;
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #FCA5A5;
+    }
+
+    .btn-sm {
+      min-height: 46px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      border-radius: 12px;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: embed;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .target-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+    }
+
+    .target-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .target-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .target-name {
+      font-size: 1.18rem;
+      font-weight: 900;
+      color: var(--orange-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .target-coords {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .arrow-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px;
+      background: radial-gradient(circle at center, #181D26 0%, #0B0D11 78%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      position: relative;
+    }
+
+    .compass-wrap {
+      position: relative;
+      width: min(78vw, 316px);
+      height: min(78vw, 316px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      direction: ltr;
+      user-select: none;
+    }
+
+    .compass-bezel {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2px solid #2D3545;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.85), 0 8px 28px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .lubber-marker {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 13px solid #FF8C24;
+      filter: drop-shadow(0 0 6px rgba(255, 107, 0, 0.85));
+      z-index: 6;
+    }
+
+    .compass-ring {
+      position: absolute;
+      inset: 4px;
+      will-change: transform;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.2s ease;
+    }
+
+    .compass-ring.dimmed {
+      opacity: 0.45;
+    }
+
+    .arrow-rotator {
+      position: relative;
+      width: 60%;
+      height: 60%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform;
+      z-index: 5;
+      filter: drop-shadow(0 6px 16px rgba(255, 107, 0, 0.42));
+      transition: opacity 0.2s ease;
+    }
+
+    .arrow-rotator.inactive {
+      opacity: 0.42;
+      filter: grayscale(0.65);
+    }
+
+    .heading-readout-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .compass-status-note {
+      font-size: 0.83rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 7px 12px;
+      border-radius: 10px;
+      width: 100%;
+      white-space: normal;
+      line-height: 1.45;
+    }
+
+    .distance-box {
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .distance-value {
+      font-size: clamp(2.8rem, 12vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: #FFFFFF;
+      letter-spacing: -0.5px;
+    }
+
+    .distance-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .metric-cell {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .metric-k {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .metric-v {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-v.warn {
+      color: #FCD34D;
+    }
+
+    .metric-v.err {
+      color: #FCA5A5;
+    }
+
+    .action-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .safety-banner {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: #FDE68A;
+    }
+
+    .track-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .location-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .loc-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .loc-item.selected {
+      border-color: var(--orange);
+      background: linear-gradient(180deg, rgba(255, 107, 0, 0.08), var(--surface));
+    }
+
+    .loc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .loc-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .loc-dist {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--orange-bright);
+      white-space: nowrap;
+    }
+
+    .loc-actions {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+    }
+
+    .loc-menu-wrap { position: relative; flex: 0 0 auto; }
+    .loc-menu-trigger {
+      width: 34px; height: 34px; min-height: 34px; padding: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); border-radius: 10px;
+      background: var(--surface-2); color: var(--text); font-size: 1.25rem;
+      line-height: 1; cursor: pointer;
+    }
+    .loc-menu {
+      position: absolute; top: 39px; left: 0; z-index: 80;
+      min-width: 132px; padding: 5px; display: none;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    }
+    .loc-menu.open { display: block; }
+    .loc-menu button {
+      display: block; width: 100%; min-height: 38px; padding: 7px 10px;
+      border: 0; border-radius: 7px; background: transparent;
+      color: var(--text); text-align: right; font: inherit; cursor: pointer;
+    }
+    .loc-menu button.delete-option { color: #ff7777; }
+    .loc-menu button:active { background: var(--surface); }
+
+    .map-top-info {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 20;
+    }
+
+    .map-container {
+      flex: 1;
+      position: relative;
+      background: #0F1318;
+      direction: ltr;
+      min-height: 360px;
+    }
+
+    #osm-map {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+    }
+
+    .map-offline-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 11, 13, 0.95);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 14px;
+      z-index: 500;
+      direction: rtl;
+    }
+
+    .map-offline-overlay.show {
+      display: flex;
+    }
+
+    .map-float-controls {
+      position: absolute;
+      bottom: 14px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 450;
+      direction: rtl;
+    }
+
+    .map-fab {
+      min-height: 46px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(21, 24, 30, 0.94);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 100;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 6px 2px;
+    }
+
+    .nav-btn .ico {
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      color: var(--orange-bright);
+      background: rgba(255, 107, 0, 0.08);
+      border-top: 3px solid var(--orange);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 999;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 540px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 90dvh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      min-height: 52px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      padding: 10px 14px;
+    }
+
+    .input:focus {
+      outline: 2px solid var(--orange);
+      border-color: var(--orange);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F2937;
+      border: 1px solid var(--orange);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      z-index: 1200;
+      display: none;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .switch-btn {
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .switch-btn.off {
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+    .switch-btn.on {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #86EFAC;
+    }
+
+
+    /* ===== واجهة مدمجة محسّنة للهاتف ===== */
+    :root {
+      --nav-height: 64px;
+    }
+
+    .app-header {
+      padding: 7px 10px;
+      gap: 6px;
+    }
+
+    .brand {
+      font-size: 0.88rem;
+      gap: 6px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+    }
+
+    .status-pills {
+      gap: 4px;
+    }
+
+    .pill {
+      font-size: 0.68rem;
+      padding: 4px 7px;
+    }
+
+    .view {
+      padding: 8px 10px 14px;
+    }
+
+    .view.active {
+      gap: 9px;
+    }
+
+    .card {
+      padding: 10px;
+      border-radius: 13px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 8px 11px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 9px;
+      font-size: 0.80rem;
+      border-radius: 10px;
+    }
+
+    .target-card {
+      padding: 8px 10px;
+      gap: 8px;
+    }
+
+    .target-label {
+      font-size: 0.72rem;
+    }
+
+    .target-name {
+      font-size: 1rem;
+    }
+
+    .target-coords {
+      font-size: 0.72rem;
+    }
+
+    .arrow-stage {
+      padding: 8px 8px 10px;
+      border-radius: 17px;
+      gap: 2px;
+    }
+
+    /* بوصلة صغيرة مستقلة أعلى السهم، والسهم الكبير في مركز المشهد */
+    .compass-wrap {
+      width: min(72vw, 270px);
+      height: min(72vw, 270px);
+      flex: 0 0 auto;
+    }
+
+    .compass-bezel {
+      inset: 0 auto auto 50%;
+      width: 116px;
+      height: 116px;
+      margin-left: -58px;
+      border-width: 1.5px;
+      box-shadow: inset 0 0 12px rgba(0,0,0,.8), 0 4px 12px rgba(0,0,0,.4);
+    }
+
+    .lubber-marker {
+      top: -4px;
+      left: 50%;
+      border-left-width: 6px;
+      border-right-width: 6px;
+      border-top-width: 10px;
+      z-index: 7;
+    }
+
+    .compass-ring {
+      inset: 0 auto auto 50%;
+      width: 116px;
+      height: 116px;
+      margin-left: -58px;
+    }
+
+    .arrow-rotator {
+      position: absolute;
+      left: 50%;
+      top: 64%;
+      width: 66%;
+      height: 66%;
+      margin-left: -33%;
+      margin-top: -33%;
+      z-index: 5;
+      filter: drop-shadow(0 5px 13px rgba(255,107,0,.45));
+    }
+
+    .heading-readout-row {
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .heading-readout-row .pill {
+      font-size: 0.65rem;
+      padding: 4px 6px;
+    }
+
+    .compass-status-note {
+      font-size: 0.72rem;
+      padding: 5px 8px;
+      line-height: 1.35;
+      border-radius: 8px;
+    }
+
+    .distance-box {
+      margin-top: 4px;
+    }
+
+    .distance-value {
+      font-size: clamp(2.1rem, 9vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .distance-sub {
+      font-size: 0.78rem;
+      margin-top: 3px;
+    }
+
+    .metrics-grid {
+      gap: 5px;
+      margin-top: 7px;
+    }
+
+    .metric-cell {
+      padding: 6px 4px;
+      border-radius: 9px;
+    }
+
+    .metric-k {
+      font-size: 0.66rem;
+    }
+
+    .metric-v {
+      font-size: 0.80rem;
+    }
+
+    .action-row-2 {
+      gap: 7px;
+    }
+
+    .track-bar {
+      padding: 8px 10px;
+      gap: 7px;
+    }
+
+    .track-bar > div > div:first-child {
+      font-size: 0.88rem !important;
+    }
+
+    .track-bar > div > div:last-child {
+      font-size: 0.72rem !important;
+    }
+
+    .safety-banner {
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      line-height: 1.5;
+      border-radius: 11px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+    }
+
+    .loc-item {
+      padding: 10px;
+      gap: 8px;
+      border-radius: 12px;
+    }
+
+    .loc-title {
+      font-size: 0.96rem;
+    }
+
+    .loc-dist {
+      font-size: 0.82rem;
+    }
+
+    .input {
+      min-height: 44px;
+      padding: 8px 11px;
+      font-size: 0.92rem;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+    }
+
+    .modal-sheet {
+      padding: 14px;
+      gap: 9px;
+      border-radius: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+    }
+
+    .nav-btn {
+      font-size: 0.73rem;
+      gap: 3px;
+      padding: 4px 2px;
+    }
+
+    .nav-btn .ico {
+      font-size: 1.2rem;
+    }
+
+    .switch-btn {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.80rem;
+    }
+
+    @media (max-height: 700px) {
+      .view.active { gap: 7px; }
+      .arrow-stage { padding-top: 5px; padding-bottom: 7px; }
+      .compass-wrap {
+        width: min(62vw, 224px);
+        height: min(62vw, 224px);
+      }
+      .compass-ring, .compass-bezel {
+        width: 100px;
+        height: 100px;
+        margin-left: -50px;
+      }
+      .arrow-rotator {
+        width: 68%;
+        height: 68%;
+        margin-left: -34%;
+        margin-top: -34%;
+        top: 65%;
+      }
+      .distance-value { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+      .metrics-grid { margin-top: 4px; }
+    }
+
+    @media (min-width: 600px) {
+      .compass-wrap {
+        width: 280px;
+        height: 280px;
+      }
+    }
+
+
+
+    /* Desert Arrow: clean long-distance arrow display */
+    .arrow-stage {
+      padding: 8px 8px 12px !important;
+      gap: 3px !important;
+    }
+    .compass-wrap {
+      width: min(72vw, 270px) !important;
+      height: min(72vw, 270px) !important;
+      flex: 0 0 auto;
+      overflow: visible;
+    }
+    /* Remove the compass circle and fixed pointer: only N/E/S/W remain. */
+    .compass-bezel,
+    .lubber-marker {
+      display: none !important;
+    }
+    .compass-ring {
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      opacity: 1 !important;
+      z-index: 2;
+    }
+    .compass-ring.dimmed { opacity: .72 !important; }
+    /* Keep the original arrow artwork, centered and modestly enlarged. */
+    .arrow-rotator {
+      position: absolute !important;
+      left: 50% !important;
+      top: 50% !important;
+      width: 76% !important;
+      height: 76% !important;
+      margin-left: -38% !important;
+      margin-top: -38% !important;
+      transform-origin: 50% 50%;
+      z-index: 3;
+      filter: drop-shadow(0 7px 16px rgba(255,107,0,.48));
+    }
+    .heading-readout-row,
+    #compass-note {
+      display: none !important;
+    }
+    /* Show a warning only when the compass is unavailable; hide routine status text. */
+    #compass-note.pill.err {
+      display: block !important;
+      margin-top: 6px !important;
+    }
+    /* The angle and accuracy remain available to the app internally;
+       the main screen shows only speed among the metric tiles. */
+    .metrics-grid {
+      grid-template-columns: minmax(110px, 180px) !important;
+      justify-content: center !important;
+      margin-top: 8px !important;
+    }
+    .metrics-grid .metric-cell:nth-child(1),
+    .metrics-grid .metric-cell:nth-child(2) {
+      display: none !important;
+    }
+    .metrics-grid .metric-cell:nth-child(3) {
+      padding: 8px 12px !important;
+    }
+    .distance-box { margin-top: 4px !important; }
+    .distance-value { font-size: clamp(2.3rem, 10vw, 3.2rem) !important; }
+    @media (max-height: 700px) {
+      .compass-wrap {
+        width: min(68vw, 245px) !important;
+        height: min(68vw, 245px) !important;
+      }
+      .arrow-rotator { width: 76% !important; height: 76% !important; }
+    }
+
+
+    /* ترتيب مبسط لشاشة الملاحة: السرعة يميناً والمسافة واسم الوجهة يساراً */
+    .target-card {
+      justify-content: flex-start !important;
+      padding: 5px 8px !important;
+      min-height: 0 !important;
+      border: 0 !important;
+      background: transparent !important;
+    }
+    .target-card .btn { min-height: 36px !important; }
+    .navigation-bottom-row {
+      direction: rtl;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      margin-top: 5px;
+    }
+    .navigation-bottom-row .speed-cell {
+      flex: 0 0 88px;
+      min-width: 88px;
+      align-self: flex-end;
+      padding: 7px 5px !important;
+      border-radius: 10px;
+    }
+    .speed-cell .metric-k { font-size: 0.70rem !important; margin-bottom: 2px !important; }
+    .speed-cell .metric-v { font-size: 1.02rem !important; line-height: 1.2; }
+    .navigation-bottom-row .distance-box {
+      flex: 1 1 auto;
+      min-width: 0;
+      text-align: left !important;
+      margin: 0 !important;
+      padding: 2px 4px 0 2px;
+    }
+    .distance-label { color: var(--text-muted); font-size: 0.75rem; font-weight: 700; }
+    .navigation-bottom-row .distance-value {
+      font-size: clamp(2rem, 8vw, 2.8rem) !important;
+      line-height: 1.0 !important;
+      white-space: nowrap;
+    }
+    .navigation-bottom-row .distance-sub {
+      font-size: 0.68rem !important;
+      margin-top: 2px !important;
+    }
+    .navigation-bottom-row .target-name {
+      display: block;
+      font-size: 0.88rem !important;
+      line-height: 1.3;
+      margin-top: 4px;
+      color: var(--orange-bright);
+      text-align: left;
+    }
+    .navigation-bottom-row .target-coords { display: none !important; }
+    .metrics-grid { display: none !important; }
+
+    /* تكبير السهم 10% إضافية مع إبقاء الرسم الأصلي ودورانه كما هما */
+    .arrow-rotator {
+      width: 83.6% !important;
+      height: 83.6% !important;
+      margin-left: -41.8% !important;
+      margin-top: -41.8% !important;
+    }
+    @media (max-height: 700px) {
+      .arrow-rotator {
+        width: 83.6% !important;
+        height: 83.6% !important;
+        margin-left: -41.8% !important;
+        margin-top: -41.8% !important;
+      }
+    }
+    @media (max-width: 360px) {
+      .navigation-bottom-row { gap: 6px; }
+      .navigation-bottom-row .speed-cell { flex-basis: 78px; min-width: 78px; }
+      .navigation-bottom-row .distance-value { font-size: 1.9rem !important; }
+    }
+
+
+    /* شاشة السهم: نصلح المساحة والتداخل فقط، دون تغيير HTML أو JavaScript. */
+    #view-arrow > .target-card,
+    #view-arrow > .action-row-2,
+    #view-arrow > .track-bar,
+    #view-arrow > .safety-banner,
+    #view-arrow .heading-readout-row,
+    #view-arrow #compass-note {
+      display: none !important;
+    }
+
+    body {
+      height: auto;
+      min-height: 100dvh;
+    }
+
+    #view-arrow {
+      flex: 1 0 auto !important;
+      min-height: 0;
+      gap: 8px !important;
+      padding: 6px 4px 8px !important;
+    }
+
+    #view-arrow .arrow-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center !important;
+      flex: 1 0 auto !important;
+      min-height: 0;
+      width: 100%;
+      gap: 10px !important;
+      padding: 8px 2px 8px !important;
+      border-radius: 22px !important;
+      overflow: visible !important;
+    }
+
+    #view-arrow .compass-wrap {
+      position: relative;
+      isolation: isolate;
+      width: min(100%, max(200px, min(540px, calc(100vh - 326px)))) !important;
+      width: min(100%, max(200px, min(540px, calc(100dvh - 326px)))) !important;
+      height: auto !important;
+      aspect-ratio: 1 / 1;
+      flex: 0 0 auto;
+      margin: 0 !important;
+      overflow: visible;
+    }
+
+    #view-arrow .compass-ring {
+      position: absolute;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      margin: 0 !important;
+      z-index: 1;
+    }
+
+    #view-arrow #compass-svg {
+      display: block;
+      overflow: visible;
+    }
+
+    #view-arrow #compass-svg text {
+      font-size: 12px !important;
+    }
+
+    #view-arrow .arrow-rotator {
+      position: absolute !important;
+      inset: 2% !important;
+      width: auto !important;
+      height: auto !important;
+      margin: 0 !important;
+      transform-origin: 50% 50%;
+      z-index: 2;
+    }
+
+    #view-arrow .navigation-bottom-row {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      margin: 0 !important;
+      padding: 10px 8px 2px;
+      border-top: 1px solid var(--border);
+      direction: rtl;
+    }
+    #view-arrow .navigation-bottom-row .speed-cell {
+      grid-column: 2;
+      grid-row: 1;
+      width: 88px;
+      min-width: 0;
+      align-self: center;
+      text-align: center;
+      padding: 8px 5px !important;
+      background: rgba(255,255,255,.035);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    #view-arrow .navigation-bottom-row .distance-box {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+      text-align: left !important;
+      padding: 0 4px !important;
+    }
+    #view-arrow .navigation-bottom-row .target-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 5px;
+    }
+    @media (max-width: 360px) {
+      #view-arrow .navigation-bottom-row { grid-template-columns: minmax(0, 1fr) 78px; gap: 6px; }
+      #view-arrow .navigation-bottom-row .speed-cell { width: 78px; }
+    }
+
+    @media (max-height: 700px) {
+      #view-arrow .arrow-stage {
+        gap: 8px !important;
+        padding: 6px 2px 6px !important;
+      }
+      #view-arrow .navigation-bottom-row { padding-top: 6px; }
+    }
+  
+
+    /* v9: compact header; GPS status at top-left; remove internet status. */
+    .app-header {
+      position: relative !important;
+      min-height: 34px !important;
+      padding: 4px 9px !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      flex-wrap: nowrap !important;
+      gap: 0 !important;
+    }
+    .app-header .brand {
+      font-size: 0.66rem !important;
+      line-height: 1.15 !important;
+      gap: 4px !important;
+      font-weight: 800 !important;
+      white-space: nowrap !important;
+      max-width: calc(100% - 110px) !important;
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    .app-header .brand-dot {
+      width: 6px !important;
+      height: 6px !important;
+    }
+    .app-header .status-pills {
+      position: absolute !important;
+      left: 7px !important;
+      right: auto !important;
+      top: 50% !important;
+      transform: translateY(-50%) !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: flex-start !important;
+      gap: 0 !important;
+      flex-wrap: nowrap !important;
+    }
+    .app-header #gps-pill {
+      display: inline-block !important;
+      font-size: 0.55rem !important;
+      line-height: 1.1 !important;
+      padding: 2px 4px !important;
+      border: 0 !important;
+      border-radius: 4px !important;
+      background: transparent !important;
+      font-weight: 600 !important;
+    }
+    .app-header #net-pill { display: none !important; }
+
+    /* v8: enlarge the arrow while keeping the original SVG and rotation logic. */
+    #view-arrow .compass-wrap {
+      width: min(100%, max(220px, min(560px, calc(100dvh - 286px)))) !important;
+    }
+    #view-arrow .arrow-rotator {
+      inset: -5% !important;
+    }
+
+    /* v11: quieter title and compact, clearly green GPS-connected indicator. */
+    .app-header {
+      min-height: 28px !important;
+      padding: 3px 8px !important;
+    }
+    .app-header .brand {
+      font-size: 0.58rem !important;
+      line-height: 1 !important;
+      font-weight: 700 !important;
+      opacity: .88;
+      gap: 3px !important;
+      max-width: calc(100% - 92px) !important;
+    }
+    .app-header .brand-dot {
+      width: 5px !important;
+      height: 5px !important;
+      flex: 0 0 5px !important;
+    }
+    .app-header #gps-pill {
+      font-size: 0.49rem !important;
+      line-height: 1 !important;
+      padding: 2px 3px !important;
+      letter-spacing: 0 !important;
+      white-space: nowrap !important;
+      font-weight: 700 !important;
+      border-radius: 3px !important;
+    }
+    .app-header #gps-pill.ok {
+      color: #39e58c !important;
+      background: rgba(35, 205, 119, .12) !important;
+      box-shadow: 0 0 7px rgba(35, 205, 119, .16) !important;
+    }
+    .app-header #gps-pill.warn {
+      color: #ffc15c !important;
+      background: rgba(255, 177, 55, .10) !important;
+    }
+    .app-header #gps-pill.err {
+      color: #ff7777 !important;
+      background: rgba(255, 80, 80, .10) !important;
+    }
+    .app-header #net-pill { display: none !important; }
+
+
+
+    /* v14: fit navigation content inside the visible phone screen; no vertical scrolling. */
+    body:has(#view-arrow.active) {
+      height: 100dvh !important;
+      min-height: 0 !important;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom)) !important;
+      overflow: hidden !important;
+    }
+    body:has(#view-arrow.active) > .app-header {
+      flex: 0 0 28px !important;
+      height: 28px !important;
+      min-height: 28px !important;
+    }
+    body:has(#view-arrow.active) #view-arrow {
+      flex: 1 1 0 !important;
+      height: 0 !important;
+      min-height: 0 !important;
+      overflow: hidden !important;
+      gap: 2px !important;
+      padding: 2px 4px 3px !important;
+    }
+    #view-arrow .arrow-stage {
+      flex: 1 1 0 !important;
+      min-height: 0 !important;
+      padding: 0 !important;
+      gap: 0 !important;
+      overflow: visible !important;
+    }
+    #view-arrow .compass-wrap {
+      width: min(46dvh, calc(100vw - 28px), 340px) !important;
+      height: auto !important;
+      max-height: 100% !important;
+      aspect-ratio: 1 / 1 !important;
+      flex: 0 1 auto !important;
+    }
+    #view-arrow .navigation-bottom-row {
+      flex: 0 0 auto !important;
+      min-height: 0 !important;
+      padding: 3px 5px 0 !important;
+      margin: 0 !important;
+      gap: 6px !important;
+      border-top: 1px solid var(--border) !important;
+      align-items: center !important;
+    }
+    #view-arrow .navigation-bottom-row .speed-cell {
+      width: 70px !important;
+      min-width: 70px !important;
+      flex: 0 0 70px !important;
+      padding: 3px 4px !important;
+      border-radius: 8px !important;
+    }
+    #view-arrow .navigation-bottom-row .speed-cell .metric-k {
+      font-size: .62rem !important;
+      margin: 0 !important;
+    }
+    #view-arrow .navigation-bottom-row .speed-cell .metric-v {
+      font-size: .88rem !important;
+      line-height: 1.05 !important;
+    }
+    #view-arrow .navigation-bottom-row .distance-box {
+      padding: 0 3px !important;
+      margin: 0 !important;
+      line-height: 1.05 !important;
+    }
+    #view-arrow .navigation-bottom-row .distance-label {
+      font-size: .62rem !important;
+      line-height: 1.1 !important;
+    }
+    #view-arrow .navigation-bottom-row .distance-value {
+      font-size: clamp(1.15rem, 4.8vh, 1.65rem) !important;
+      line-height: 1 !important;
+      margin: 1px 0 !important;
+    }
+    #view-arrow .navigation-bottom-row .distance-sub {
+      font-size: .58rem !important;
+      line-height: 1 !important;
+      margin: 0 !important;
+    }
+    #view-arrow .navigation-bottom-row .target-name {
+      font-size: .66rem !important;
+      line-height: 1.1 !important;
+      margin-top: 2px !important;
+    }
+    @media (max-height: 430px) {
+      #view-arrow .compass-wrap { width: min(40dvh, calc(100vw - 28px), 220px) !important; }
+      #view-arrow .navigation-bottom-row { padding-top: 2px !important; }
+    }
+
+
+
+    /* v15: compact map, saved-coordinate cards, and settings typography. */
+    #view-map .map-top-info {
+      padding: 5px 9px !important;
+      gap: 2px !important;
+      min-height: 0 !important;
+    }
+    #view-map .map-top-info > div:nth-child(2) {
+      display: none !important;
+    }
+    #view-map #map-target-title {
+      font-size: .82rem !important;
+      line-height: 1.2 !important;
+    }
+    #view-map #map-distance-badge {
+      font-size: .62rem !important;
+      padding: 2px 6px !important;
+    }
+    #view-map .map-container,
+    #view-map #osm-map {
+      min-height: 0 !important;
+    }
+    #view-locations .section-title,
+    #view-settings .section-title {
+      font-size: .92rem !important;
+      line-height: 1.25 !important;
+      margin: 0 0 2px !important;
+    }
+    #view-locations { gap: 7px !important; }
+    #view-locations .coordinates-panel {
+      gap: 8px !important;
+      padding: 8px !important;
+    }
+    #view-locations .coordinates-panel > div {
+      font-size: .78rem !important;
+      line-height: 1.35 !important;
+    }
+    #view-locations #gps-current-card {
+      font-size: .76rem !important;
+      line-height: 1.35 !important;
+    }
+    #view-locations #my-coords-display {
+      font-size: .78rem !important;
+      line-height: 1.35 !important;
+      overflow-wrap: anywhere !important;
+    }
+    #view-locations .loc-item {
+      padding: 8px !important;
+      gap: 7px !important;
+      border-radius: 11px !important;
+    }
+    #view-locations .loc-title {
+      font-size: .82rem !important;
+      line-height: 1.25 !important;
+    }
+    #view-locations .loc-dist {
+      font-size: .72rem !important;
+    }
+    #view-locations .loc-item .btn,
+    #view-locations .loc-menu button {
+      min-height: 32px !important;
+      padding: 5px 8px !important;
+      font-size: .72rem !important;
+      line-height: 1.2 !important;
+    }
+    #view-locations .loc-menu-trigger {
+      width: 30px !important;
+      height: 30px !important;
+      min-height: 30px !important;
+      font-size: 1rem !important;
+    }
+    #view-locations .loc-menu { top: 33px !important; }
+    #view-locations .loc-actions { gap: 6px !important; }
+    #view-settings { gap: 7px !important; }
+    #view-settings .card {
+      padding: 8px !important;
+      gap: 7px !important;
+    }
+    #view-settings .card div,
+    #view-settings .card strong,
+    #view-settings .safety-banner {
+      font-size: .76rem !important;
+      line-height: 1.4 !important;
+    }
+    #view-settings .card button,
+    #view-settings .btn,
+    #view-settings .switch-btn {
+      min-height: 34px !important;
+      padding: 5px 8px !important;
+      font-size: .72rem !important;
+      line-height: 1.2 !important;
+    }
+    #view-settings .safety-banner {
+      padding: 8px !important;
+    }
+
+
+    /* v17: compact translucent map overlays and base-layer controls. */
+    #view-map { position: relative; }
+    #view-map .map-top-info {
+      position: absolute !important;
+      z-index: 420 !important;
+      left: 8px !important; right: 8px !important;
+      bottom: 48px !important; top: auto !important;
+      width: auto !important;
+      border: 1px solid rgba(255,255,255,.22) !important;
+      border-radius: 9px !important;
+      background: rgba(10,11,13,.52) !important;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      padding: 4px 8px !important;
+      color: #fff !important;
+      pointer-events: none;
+    }
+    #view-map .map-top-info > div:nth-child(2) { display: none !important; }
+    #view-map .map-container, #view-map #osm-map { min-height: 0 !important; }
+    #view-map .map-container { min-height: 0 !important; }
+    #view-map .map-float-controls {
+      top: auto !important; bottom: 7px !important;
+      right: 7px !important; left: 7px !important;
+      flex-direction: row !important; justify-content: flex-start !important;
+      flex-wrap: wrap !important; gap: 4px !important;
+      max-width: calc(100% - 14px) !important;
+    }
+    #view-map .map-fab {
+      min-height: 27px !important; height: 27px !important;
+      padding: 3px 7px !important; border-radius: 7px !important;
+      border: 1px solid rgba(255,255,255,.22) !important;
+      background: rgba(10,11,13,.58) !important;
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      font-size: .63rem !important; line-height: 1 !important;
+      box-shadow: 0 1px 5px rgba(0,0,0,.22) !important;
+    }
+    #view-map .map-fab.active-layer { border-color: var(--orange-bright) !important; color: #ffd2ad !important; }
+    #map-load-status {
+      position: absolute; z-index: 430; left: 8px; top: 8px; bottom: auto;
+      max-width: 42%; padding: 4px 7px; border-radius: 7px;
+      color: #fff; background: rgba(10,11,13,.55);
+      font-size: .58rem; line-height: 1.25; pointer-events: none;
+    }
+    #map-offline-overlay { background: rgba(10,11,13,.86); }
+    #map-offline-overlay .map-retry { min-height: 32px; padding: 5px 12px; font-size: .75rem; }
+
+    /* v16: compact map controls and remove duplicate distance captions. */
+    #view-map .map-float-controls {
+      top: 8px !important;
+      right: 8px !important;
+      bottom: auto !important;
+      left: 8px !important;
+      flex-direction: row !important;
+      justify-content: flex-start !important;
+      flex-wrap: wrap !important;
+      gap: 5px !important;
+      max-width: calc(100% - 16px) !important;
+    }
+    #view-map .map-fab {
+      min-height: 30px !important;
+      height: 30px !important;
+      padding: 4px 8px !important;
+      border-radius: 8px !important;
+      font-size: .68rem !important;
+      line-height: 1 !important;
+      font-weight: 700 !important;
+      box-shadow: 0 2px 7px rgba(0,0,0,.32) !important;
+    }
+    /* Keep only the numeric distance and saved destination name on the arrow screen. */
+    #view-arrow .navigation-bottom-row .distance-label,
+    #view-arrow .navigation-bottom-row .distance-sub {
+      display: none !important;
+    }
+    #view-arrow .navigation-bottom-row .distance-box {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 3px !important;
+      min-width: 0 !important;
+    }
+    #view-arrow .navigation-bottom-row .distance-value,
+    #view-arrow .navigation-bottom-row .target-name {
+      font-size: 1.15rem !important;
+      line-height: 1.15 !important;
+      font-weight: 800 !important;
+      margin: 0 !important;
+      overflow-wrap: anywhere !important;
+    }
+    #view-arrow .navigation-bottom-row .target-name {
+      max-width: 100% !important;
+      text-align: center !important;
+    }
+
+</style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>السهم الصحراوي – Desert Arrow</span>
+    </div>
+    <div class="status-pills">
+      <span id="gps-pill" class="pill warn">GPS: جاري البحث...</span>
+      <span id="net-pill" class="pill">...</span>
+    </div>
+  </header>
+
+  <div id="https-warning" class="https-warning">
+    ⚠️ هذا الرابط لا يعمل عبر <strong>HTTPS</strong>. يتطلب نظام Android اتصالاً آمناً (HTTPS) لتشغيل GPS والبوصلة وتثبيت التطبيق (PWA).
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- VIEW 1: NAVIGATION COMPASS & 3D ARROW -->
+  <main id="view-arrow" class="view active">
+    <section class="card target-card">
+      <button class="btn btn-sm btn-outline-orange" style="width: auto; min-width: 112px;" onclick="switchView('locations')">
+        تغيير الوجهة
+      </button>
+    </section>
+
+    <section class="arrow-stage">
+      <div class="compass-wrap" aria-label="بوصلة الملاحة">
+        <div class="compass-bezel"></div>
+        <div class="lubber-marker" aria-hidden="true"></div>
+
+        <div id="compass-ring" class="compass-ring dimmed">
+          <svg id="compass-svg" viewBox="0 0 320 320" width="100%" height="100%" aria-hidden="true"></svg>
+        </div>
+
+        <div id="arrow-rotator" class="arrow-rotator inactive">
+          <svg viewBox="0 0 200 200" width="100%" height="100%" aria-hidden="true">
+            <defs>
+              <linearGradient id="arrowLeftGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                <stop offset="0%" stop-color="#FFC266" />
+                <stop offset="45%" stop-color="#FF7B00" />
+                <stop offset="100%" stop-color="#D94E00" />
+              </linearGradient>
+              <linearGradient id="arrowRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E65100" />
+                <stop offset="60%" stop-color="#B83800" />
+                <stop offset="100%" stop-color="#781E00" />
+              </linearGradient>
+              <linearGradient id="tipAccentGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#FFF4E0" />
+                <stop offset="55%" stop-color="#FFB74D" />
+                <stop offset="100%" stop-color="#FF6B00" />
+              </linearGradient>
+              <linearGradient id="tailBaseGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+                <stop offset="0%" stop-color="#3D1700" />
+                <stop offset="100%" stop-color="#191D24" />
+              </linearGradient>
+            </defs>
+
+            <polygon points="100,6 168,168 100,138 32,168" fill="#3A1500" stroke="#FF9E3D" stroke-opacity="0.45" stroke-width="2.5" stroke-linejoin="round" />
+            <polygon points="100,10 100,134 36,162" fill="url(#arrowLeftGrad)" stroke="#FFD8A8" stroke-opacity="0.7" stroke-width="1.4" stroke-linejoin="round" />
+            <polygon points="100,10 164,162 100,134" fill="url(#arrowRightGrad)" stroke="#8F2A00" stroke-width="1.4" stroke-linejoin="round" />
+            <polygon points="100,10 119,56 100,45 81,56" fill="url(#tipAccentGrad)" stroke="#FFF8EB" stroke-opacity="0.85" stroke-width="1.2" stroke-linejoin="round" />
+            <polygon points="100,134 146,154 100,141 54,154" fill="url(#tailBaseGrad)" stroke="#5A2200" stroke-width="1.2" stroke-linejoin="round" />
+            <line x1="100" y1="45" x2="100" y2="134" stroke="#FFE0B2" stroke-opacity="0.75" stroke-width="1.8" />
+            <circle cx="100" cy="108" r="9.5" fill="#181C24" stroke="#FFB070" stroke-width="2.2" />
+            <circle cx="100" cy="108" r="3.5" fill="#FF8C24" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="heading-readout-row">
+        <span id="direction-source-pill" class="pill warn">مصدر الاتجاه: جاري الفحص...</span>
+        <span id="phone-heading-pill" class="pill ltr">اتجاه الهاتف: غير معروف</span>
+      </div>
+
+      <div id="compass-note" class="compass-status-note pill warn" style="margin-top: 8px;">
+        جاري التحقق من مستشعر البوصلة...
+      </div>
+
+      <button id="btn-enable-compass" class="btn btn-sm btn-outline-orange" style="margin-top: 8px; display: none;" onclick="requestCompassAccess()">
+        🧭 تفعيل البوصلة (طلب الإذن)
+      </button>
+
+      <div class="navigation-bottom-row">
+        <div class="metric-cell speed-cell">
+          <div class="metric-k">السرعة</div>
+          <div id="metric-speed" class="metric-v">--</div>
+        </div>
+        <div class="distance-box">
+          <div class="distance-label">المسافة المتبقية</div>
+          <div id="distance-main" class="distance-value">--</div>
+          <div id="distance-sub" class="distance-sub">كم إلى الوجهة</div>
+          <div id="active-target-name" class="target-name">لم يتم اختيار وجهة بعد</div>
+          <div id="active-target-coords" class="target-coords ltr" style="display:none">اختر موقعاً محفوظاً أو أدخل إحداثيات</div>
+        </div>
+      </div>
+      <div class="metrics-grid" aria-hidden="true">
+        <div class="metric-cell"><div id="metric-bearing" class="metric-v">--</div></div>
+        <div class="metric-cell"><div id="metric-accuracy" class="metric-v">--</div></div>
+      </div>
+    </section>
+
+    <div class="safety-banner">
+      ⚠️ <strong>تنبيه مهم:</strong> يشير الاتجاه هنا إلى <strong>الخط المستقيم المباشر</strong> وليس عبر الطرق المعبّدة. التطبيق أداة مساعدة لتحديد الاتجاه ولا يضمن سلامة الطريق الصحراوي أو خلوه من العوائق أو المخاطر.
+    </div>
+  </main>
+
+  <!-- VIEW 2: COORDINATES & SAVED LOCATIONS -->
+  <main id="view-locations" class="view">
+    <h1 class="section-title">الإحداثيات والمواقع المسجّلة</h1>
+
+    <section class="card coordinates-panel" style="display:flex; flex-direction:column; gap:12px;">
+      <div style="font-weight:800; font-size:0.88rem;">تسجيل الإحداثيات</div>
+      <div class="action-row-2" style="margin:0;">
+        <button id="btn-save-here" class="btn btn-primary" onclick="openSaveCurrentModal()">
+          📍 تسجيل إحداثيات موقعي
+        </button>
+        <button class="btn btn-outline-orange" onclick="openManualModal()">
+          ⌨️ إدخال إحداثيات يدوياً
+        </button>
+      </div>
+
+      <div id="gps-current-card" style="font-size:0.92rem; padding-top:8px; border-top:1px solid var(--border);">
+        <div style="color:var(--text-muted); margin-bottom:4px;">إحداثيات موقعي الحالي (GPS):</div>
+        <div id="my-coords-display" class="ltr" style="font-weight:800; font-size:1rem;">في انتظار إشارة GPS...</div>
+      </div>
+
+      <div style="font-weight:800; font-size:0.88rem; padding-top:8px; border-top:1px solid var(--border);">سجل الإحداثيات المحفوظة</div>
+      <div id="locations-list" class="location-list"></div>
+    </section>
+  </main>
+
+  <!-- VIEW 3: MAP LAYERS -->
+  <main id="view-map" class="view view-map">
+    <div class="map-top-info">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <strong id="map-target-title" style="color: var(--orange-bright);">الخريطة</strong>
+        <span id="map-distance-badge" class="pill">--</span>
+      </div>
+      <div style="font-size: 0.8rem; color: #FCD34D;">
+        الخط البرتقالي المتقطع يوضّح الاتجاه المباشر (خط مستقيم) وليس مسار الطرق.
+      </div>
+    </div>
+
+    <div class="map-container">
+      <div id="osm-map"></div>
+
+      <div class="map-float-controls">
+        <button id="map-layer-street" class="map-fab active-layer" onclick="setMapBaseLayer('street')">عادية</button>
+        <button id="map-layer-satellite" class="map-fab" onclick="setMapBaseLayer('satellite')">قمر صناعي</button>
+        <button class="map-fab" onclick="centerMapOnUser()">🎯 موقعي</button>
+        <button class="map-fab" onclick="centerMapOnTarget()">📍 الوجهة</button>
+        <button class="map-fab" onclick="fitMapBoth()">↔️ عرض الكل</button>
+      </div>
+      <div id="map-load-status" aria-live="polite">الخريطة جاهزة للتحميل عند الاتصال</div>
+
+      <div id="map-offline-overlay" class="map-offline-overlay">
+        <div style="font-size: 2.2rem;">📡</div>
+        <div style="font-size: 1rem; font-weight: 900;">تعذر تحميل مكتبة الخريطة</div>
+        <div style="color: var(--text-muted); max-width: 340px; line-height: 1.6; font-size:.8rem;">
+          تحقق من اتصال الإنترنت ثم أعد المحاولة. يبقى GPS والسهم والمواقع المحفوظة متاحة.
+        </div>
+        <button class="btn btn-primary map-retry" onclick="retryMapLoad()">إعادة المحاولة</button>
+        <button class="btn btn-outline-orange map-retry" onclick="switchView('arrow')">العودة إلى السهم</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 4: TRACK & SETTINGS -->
+  <main id="view-settings" class="view">
+    <h1 class="section-title">الإعدادات</h1>
+
+    <section class="card" style="display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div>
+          <div style="font-weight: 800; font-size: 1.05rem;">تسجيل خط السير (اختياري)</div>
+          <div style="font-size: 0.85rem; color: var(--text-muted);">يسجّل نقاط GPS أثناء حركتك (متوقف افتراضياً)</div>
+        </div>
+        <button id="btn-track-toggle-2" class="switch-btn off" onclick="toggleTrackRecording()">متوقف</button>
+      </div>
+
+      <div id="track-stats" style="font-size: 0.92rem; color: var(--text-muted);">
+        النقاط المسجلة: 0 • المسافة المقطوعة: 0 م
+      </div>
+
+      <div class="action-row-2">
+        <button class="btn btn-sm" onclick="exportTrackGPX()">⬇️ تصدير المسار (GPX)</button>
+        <button class="btn btn-sm btn-danger" onclick="confirmClearTrack()">🗑️ مسح المسار</button>
+      </div>
+    </section>
+
+    <section class="card" style="display:flex; flex-direction:column; gap:10px;">
+      <div style="font-weight: 800; font-size: 1.05rem;">حالة المستشعرات والاتصال</div>
+      <div id="diag-gps" style="font-size: 0.9rem; color: var(--text-muted);">GPS: جاري الفحص...</div>
+      <div id="diag-compass" style="font-size: 0.9rem; color: var(--text-muted);">البوصلة: جاري الفحص...</div>
+      <div id="diag-sw" style="font-size: 0.88rem; color: var(--text-muted);">التخزين دون إنترنت (Service Worker): جاري الفحص...</div>
+      <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.55;">
+        لمعايرة البوصلة عند وجود انحراف: حرّك الهاتف في الهواء على شكل رقم <strong>8 (∞)</strong> عدة مرات بعيداً عن المعادن والمغناطيس.
+      </div>
+      <div class="action-row-2">
+        <button class="btn btn-sm btn-outline-orange" onclick="requestCompassAccess()">🧭 إعادة تفعيل البوصلة</button>
+        <button class="btn btn-sm" onclick="restartGPS()">🛰️ تحديث GPS</button>
+      </div>
+    </section>
+
+    <section class="card" style="display:flex; flex-direction:column; gap:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+          <div style="font-weight: 800;">إبقاء الشاشة مضاءة</div>
+          <div style="font-size: 0.82rem; color: var(--text-muted);">منع إغلاق الشاشة أثناء الملاحة</div>
+        </div>
+        <button id="btn-wakelock" class="switch-btn off" onclick="toggleWakeLock()">متوقف</button>
+      </div>
+      <button id="btn-install-pwa" class="btn btn-primary" style="display:none;" onclick="installPWA()">
+        📲 تثبيت السهم الصحراوي – Desert Arrow
+      </button>
+    </section>
+
+    <section class="safety-banner" style="line-height: 1.65;">
+      <strong>الفرق بين الاتجاه المباشر ومسار الطرق وإخلاء المسؤولية:</strong><br/>
+      • <strong>الاتجاه المباشر (خط مستقيم):</strong> أقصر مسافة جوية بين موقعك والوجهة دون مراعاة الطرق أو التضاريس.<br/>
+      • <strong>مسار الطرق:</strong> يتبع الطرق المعبّدة فقط.<br/>
+      • لا يدّعي تطبيق «السهم الصحراوي – Desert Arrow» أن الطريق الصحراوي آمن أو مضمون؛ تحقّق دائماً من التضاريس والوقود والمياه ووسائل الاتصال قبل التحرك.
+    </section>
+
+    <div class="app-credit" style="text-align:center; color:var(--text-muted); font-size:0.74rem; padding:5px 4px 2px;">
+      السهم الصحراوي – Desert Arrow<br>تصميم وتطوير: عبدو ماينة
+    </div>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-btn active" data-tab="arrow" onclick="switchView('arrow')">
+      <span class="ico">🧭</span>
+      <span>الملاحة</span>
+    </button>
+    <button class="nav-btn" data-tab="locations" onclick="switchView('locations')">
+      <span class="ico">📍</span>
+      <span>المواقع</span>
+    </button>
+    <button class="nav-btn" data-tab="map" onclick="switchView('map')">
+      <span class="ico">🗺️</span>
+      <span>الخريطة</span>
+    </button>
+    <button class="nav-btn" data-tab="settings" onclick="switchView('settings')">
+      <span class="ico">⚙️</span>
+      <span>الإعدادات</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: SAVE CURRENT LOCATION -->
+  <div id="modal-save" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-save')">
+    <div class="modal-sheet">
+      <h2 class="modal-title">حفظ موقعي الحالي</h2>
+      <div id="save-modal-coords" class="ltr" style="color: var(--orange-bright); font-weight: 800;">--</div>
+
+      <div>
+        <label class="field-label" for="save-name-input">اسم الموقع</label>
+        <input id="save-name-input" class="input" type="text" placeholder="مثال: المخيم أو السيارة" maxlength="50" />
+      </div>
+
+      <div class="chip-row">
+        <button type="button" class="chip" onclick="setQuickName('المخيم')">المخيم</button>
+        <button type="button" class="chip" onclick="setQuickName('السيارة')">السيارة</button>
+        <button type="button" class="chip" onclick="setQuickName('نقطة الانطلاق')">نقطة الانطلاق</button>
+        <button type="button" class="chip" onclick="setQuickName('بئر / ماء')">بئر / ماء</button>
+        <button type="button" class="chip" onclick="setQuickName('المنزل')">المنزل</button>
+      </div>
+
+      <div class="action-row-2">
+        <button class="btn btn-primary" onclick="confirmSaveCurrent()">حفظ وتوجيه الوجهة</button>
+        <button class="btn" onclick="closeModal('modal-save')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: MANUAL COORDINATES -->
+  <div id="modal-manual" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-manual')">
+    <div class="modal-sheet">
+      <h2 class="modal-title">إدخال إحداثيات GPS يدوياً</h2>
+
+      <div>
+        <label class="field-label" for="manual-paste">لصق إحداثيات كاملة (اختياري)</label>
+        <input id="manual-paste" class="input ltr" type="text" placeholder="مثال: 24.7136, 46.6753" oninput="tryParseCombinedCoords(this.value)" />
+      </div>
+
+      <div class="action-row-2">
+        <div>
+          <label class="field-label" for="manual-lat">خط العرض (Latitude)</label>
+          <input id="manual-lat" class="input ltr" type="text" inputmode="decimal" placeholder="-90 إلى 90" />
+        </div>
+        <div>
+          <label class="field-label" for="manual-lon">خط الطول (Longitude)</label>
+          <input id="manual-lon" class="input ltr" type="text" inputmode="decimal" placeholder="-180 إلى 180" />
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" for="manual-name">اسم الوجهة</label>
+        <input id="manual-name" class="input" type="text" placeholder="مثال: نقطة التقاء" maxlength="50" />
+      </div>
+
+      <div class="action-row-2">
+        <button class="btn btn-primary" onclick="confirmSaveManual()">حفظ وتوجيه الوجهة</button>
+        <button class="btn" onclick="closeModal('modal-manual')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SAVED LOCATION DETAILS -->
+  <div id="modal-location-details" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-location-details')">
+    <div class="modal-sheet">
+      <h2 id="location-details-title" class="modal-title">تفاصيل الموقع</h2>
+      <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:6px;">الإحداثيات المحفوظة</div>
+      <div id="location-details-coords" class="ltr" style="font-size:0.9rem; font-weight:800; color:var(--orange-bright); direction:ltr; text-align:center; padding:12px 8px; background:var(--surface-2); border-radius:10px; overflow-wrap:anywhere;">--</div>
+      <div id="location-details-extra" style="font-size:0.78rem; color:var(--text-muted); margin-top:8px; text-align:center;"></div>
+      <div class="action-row-2" style="margin-top:12px;">
+        <button class="btn btn-primary" onclick="copyLocationDetails()">📋 نسخ الإحداثيات</button>
+        <button class="btn btn-outline-orange" onclick="shareLocationDetails()">↗️ مشاركة</button>
+        <button class="btn" onclick="closeModal('modal-location-details')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRM ACTION -->
+  <div id="modal-confirm" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'modal-confirm')">
+    <div class="modal-sheet">
+      <h2 id="confirm-title" class="modal-title">تأكيد</h2>
+      <p id="confirm-msg" style="margin: 0; color: var(--text-muted); line-height: 1.6;"></p>
+      <div class="action-row-2">
+        <button id="confirm-yes-btn" class="btn btn-danger">نعم، متابعة</button>
+        <button class="btn" onclick="closeModal('modal-confirm')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // السهم الصحراوي – Desert Arrow
+    // Real GPS (Geolocation API), Real Compass, Offline PWA Local Storage
+    // =========================================================================
+    const STORAGE_KEYS = {
+      LOCATIONS: 'desert_arrow_locations_v1',
+      ACTIVE_ID: 'desert_arrow_active_id_v1',
+      TRACK_POINTS: 'desert_arrow_track_v1',
+      DECLINATION: 'desert_arrow_declination_v1'
+    };
+
+    const GPS_ARROW_MAX_ERROR_RATIO = 0.2; // coarse fix still usable for the arrow when accuracy <= 20% of the distance (bearing error <= ~11.5 deg)
+    const GPS_MOVING_MIN_SPEED_MS = 0.8;   // 0.8 m/s minimum for temporary GPS movement heading
+    const GPS_ARROW_MAX_ACCURACY_M = 65;   // maximum GPS accuracy (meters) allowed for arrow guidance & GPS heading
+    const GPS_STALE_MS = 300000;           // stationary phone: the last fix stays valid 5 minutes (a still phone may get no new events)
+    const GPS_STALE_MOVING_MS = 15000;     // moving phone: a fix older than this is unsafe for guidance
+    const GPS_WATCH_TIMEOUT_MS = 60000;    // per-update timeout passed to watchPosition (separate from freshness)
+    const GPS_WATCHDOG_MS = 20000;         // silence after a fix before the watch is silently re-armed
+    const GPS_INITIAL_RESTART_MS = 45000;  // silence before the first fix before the watch is re-armed
+    const COMPASS_STALE_MS = 12000;        // browsers only emit orientation events on change; a resting phone may be silent
+    const MAP_MARKER_JITTER_M = 4;         // prevent <4m stationary map marker jitter
+
+    const state = {
+      gps: null,
+      lastGpsAt: 0,
+      gpsError: null,
+      gpsSignalLost: false,
+      watchId: null,
+      lastGpsEventAt: 0,
+      gpsSearchSince: 0,
+      gpsDenied: false,
+      declination: 0,
+      gpsHeading: null,
+      mapUserPos: null,
+      lastMapAccuracy: null,
+
+      rawCompassHeading: null,
+      filteredCompassHeading: null,
+      lastCompassEventAt: 0,
+      compassSource: 'checking', // 'absolute' | 'webkit' | 'unsupported' | 'permission_needed' | 'waiting'
+      hasAbsoluteEvent: false,
+
+      locations: [],
+      activeTargetId: null,
+      detailLocationId: null,
+      trackEnabled: false,
+      trackPoints: [],
+
+      currentRingAngle: 0,
+      currentArrowAngle: 0,
+
+      map: null,
+      mapBaseLayer: 'street',
+      mapTileLayer: null,
+      mapTileErrorCount: 0,
+      leafletLoading: false,
+      leafletLoaded: false,
+      mapLayers: {
+        userMarker: null,
+        accuracyCircle: null,
+        targetMarker: null,
+        line: null,
+        trackLine: null
+      },
+      wakeLock: null,
+      deferredInstallPrompt: null
+    };
+
+    // ---------- Circular Angle & Geo Math ----------
+    function normalizeAngle(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+
+    function shortestAngleDiff(from, to) {
+      return ((normalizeAngle(to) - normalizeAngle(from) + 540) % 360) - 180;
+    }
+
+    function isValidFiniteNumber(v, min = -Infinity, max = Infinity) {
+      return typeof v === 'number' && Number.isFinite(v) && v >= min && v <= max;
+    }
+
+    function toRad(deg) { return (deg * Math.PI) / 180; }
+    function toDeg(rad) { return (rad * 180) / Math.PI; }
+
+    function haversineDistance(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a =
+        Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function calculateBearing(lat1, lon1, lat2, lon2) {
+      const p1 = toRad(lat1);
+      const p2 = toRad(lat2);
+      const dL = toRad(lon2 - lon1);
+      const y = Math.sin(dL) * Math.cos(p2);
+      const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dL);
+      return normalizeAngle(toDeg(Math.atan2(y, x)));
+    }
+
+    function formatDistance(meters) {
+      if (meters == null || isNaN(meters)) return '--';
+      if (meters < 1000) return `${Math.round(meters)} م`;
+      if (meters < 100000) return `${(meters / 1000).toFixed(2)} كم`;
+      return `${Math.round(meters / 1000)} كم`;
+    }
+
+    function bearingToArabic(deg) {
+      const dirs = ['شمال', 'شمال شرق', 'شرق', 'جنوب شرق', 'جنوب', 'جنوب غرب', 'غرب', 'شمال غرب'];
+      return dirs[Math.round(normalizeAngle(deg) / 45) % 8];
+    }
+
+    // ---------- Build a minimal N/E/S/W reference around the arrow ----------
+    function buildCompassDial() {
+      const svg = document.getElementById('compass-svg');
+      const ns = 'http://www.w3.org/2000/svg';
+      const cx = 160;
+      const cy = 160;
+      svg.innerHTML = '';
+
+      // Keep only the four cardinal letters. The ring still rotates with the
+      // phone heading, while the destination arrow remains independently guided.
+      function addDirection(deg, label) {
+        const rad = toRad(deg - 90);
+        const radius = 158;
+        const x = cx + radius * Math.cos(rad);
+        const y = cy + radius * Math.sin(rad);
+        const node = document.createElementNS(ns, 'text');
+        node.setAttribute('x', x.toFixed(2));
+        node.setAttribute('y', y.toFixed(2));
+        node.setAttribute('fill', deg === 0 ? '#FF8C24' : '#E8EDF5');
+        // Make East/West markers quieter so they do not compete with the arrow.
+        node.setAttribute('fill-opacity', (deg === 90 || deg === 270) ? '0.38' : '0.72');
+        node.setAttribute('font-size', '19');
+        node.setAttribute('font-weight', '900');
+        node.setAttribute('font-family', 'Arial, sans-serif');
+        node.setAttribute('text-anchor', 'middle');
+        node.setAttribute('dominant-baseline', 'central');
+        node.textContent = label;
+        svg.appendChild(node);
+      }
+
+      addDirection(0, 'N');
+      addDirection(90, 'E');
+      addDirection(180, 'S');
+      addDirection(270, 'W');
+    }
+
+    // ---------- Helpers ----------
+    function isSecureAppContext() {
+      const h = window.location.hostname;
+      return window.isSecureContext ||
+        window.location.protocol === 'https:' ||
+        h === 'localhost' ||
+        h === '127.0.0.1';
+    }
+
+    function checkSecureContext() {
+      const warn = document.getElementById('https-warning');
+      warn.classList.toggle('show', !isSecureAppContext());
+    }
+
+    function normalizeDigits(str) {
+      if (!str) return '';
+      const ar = '٠١٢٣٤٥٦٧٨٩';
+      const fa = '۰۱۲۳۴۵۶۷۸۹';
+      return String(str)
+        .replace(/[٠-٩]/g, d => ar.indexOf(d))
+        .replace(/[۰-۹]/g, d => fa.indexOf(d))
+        .replace(/٫/g, '.')
+        .replace(/،/g, ',')
+        .trim();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function getActiveTarget() {
+      return state.locations.find(l => l.id === state.activeTargetId) || null;
+    }
+
+    // ---------- Local Storage ----------
+    function loadStorage() {
+      try {
+        const rawLocs = localStorage.getItem(STORAGE_KEYS.LOCATIONS);
+        state.locations = rawLocs ? JSON.parse(rawLocs) : [];
+        state.activeTargetId = localStorage.getItem(STORAGE_KEYS.ACTIVE_ID) || null;
+        const rawTrack = localStorage.getItem(STORAGE_KEYS.TRACK_POINTS);
+        state.trackPoints = rawTrack ? JSON.parse(rawTrack) : [];
+        const rawDecl = parseFloat(localStorage.getItem(STORAGE_KEYS.DECLINATION));
+        state.declination = isValidFiniteNumber(rawDecl, -60, 60) ? rawDecl : 0;
+      } catch {
+        state.locations = [];
+        state.trackPoints = [];
+      }
+    }
+
+    function saveLocationsToStorage() {
+      localStorage.setItem(STORAGE_KEYS.LOCATIONS, JSON.stringify(state.locations));
+      if (state.activeTargetId) {
+        localStorage.setItem(STORAGE_KEYS.ACTIVE_ID, state.activeTargetId);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.ACTIVE_ID);
+      }
+    }
+
+    function saveTrackToStorage() {
+      localStorage.setItem(STORAGE_KEYS.TRACK_POINTS, JSON.stringify(state.trackPoints));
+    }
+
+    // ---------- Real GPS (Geolocation API + Age, Accuracy & Error Validation) ----------
+    function isGpsAccuracyValid(acc) {
+      return isValidFiniteNumber(acc, 0.001, 1000000);
+    }
+
+    function hasFreshGPS() {
+      if (state.gps === null || state.lastGpsAt <= 0) return false;
+      return performance.now() - state.lastGpsAt <= (state.gps.moving ? GPS_STALE_MOVING_MS : GPS_STALE_MS);
+    }
+
+    function hasReliableGpsAccuracy() {
+      return (
+        hasFreshGPS() &&
+        isGpsAccuracyValid(state.gps.accuracy) &&
+        state.gps.accuracy <= GPS_ARROW_MAX_ACCURACY_M
+      );
+    }
+
+    function isArrowAccuracyOk(distMeters) {
+      // A weak but valid fix must not switch the arrow off. Keep guidance visible
+      // and show the measured uncertainty; reject only absurd/unknown accuracy.
+      if (!hasFreshGPS() || !isGpsAccuracyValid(state.gps.accuracy)) return false;
+      return state.gps.accuracy <= 5000;
+    }
+
+    function getAccuracyWarningMessage() {
+      if (state.gpsSignalLost || !hasFreshGPS()) return state.gps !== null ? 'إشارة GPS منقطعة — آخر اتجاه محفوظ وليس تحديثاً حياً' : '';
+      if (!isGpsAccuracyValid(state.gps.accuracy)) {
+        return 'دقة GPS غير معروفة — السهم متوقف حتى تتوفر دقة صالحة';
+      }
+      if (state.gps.accuracy > GPS_ARROW_MAX_ACCURACY_M) {
+        const t = getActiveTarget();
+        if (t && isArrowAccuracyOk(haversineDistance(state.gps.lat, state.gps.lon, t.lat, t.lon))) {
+          return 'إشارة GPS ضعيفة — السهم يعمل لكن الاتجاه والإحداثيات تقريبيان';
+        }
+        return 'إشارة GPS ضعيفة — السهم يعمل بحذر؛ تحقق من دقة الموقع';
+      }
+      return '';
+    }
+
+    function handleGpsLost(reasonMsg, pillText = 'GPS: غير متاح') {
+      const gpsPill = document.getElementById('gps-pill');
+      const diagGps = document.getElementById('diag-gps');
+
+      // Keep the last known fix for display and a frozen last arrow direction.
+      // It is explicitly marked stale and is never presented as a current fix.
+      state.gpsSignalLost = true;
+      state.gpsError = reasonMsg;
+
+      gpsPill.textContent = pillText;
+      gpsPill.className = 'pill err';
+      diagGps.textContent = reasonMsg;
+
+      updateAllUI();
+      updateMapEntities();
+    }
+
+    function checkGpsFreshness() {
+      if (state.gps !== null && !hasFreshGPS() && !state.gpsSignalLost) {
+        handleGpsLost(
+          'انقطعت تحديثات GPS — احتفظ التطبيق بآخر اتجاه معروف، والإحداثيات ليست حديثة.',
+          'GPS: منقطع'
+        );
+      }
+    }
+
+    function refreshSearchingPill() {
+      if (state.gps !== null || state.gpsDenied) return;
+      const since = state.gpsSearchSince || performance.now();
+      const sec = Math.round((performance.now() - since) / 1000);
+      const gpsPill = document.getElementById('gps-pill');
+      gpsPill.textContent = `GPS: جاري البحث... (${sec} ث)`;
+      gpsPill.className = 'pill warn';
+    }
+
+    function onGpsSuccess(pos) {
+      state.lastGpsEventAt = performance.now();
+      const coords = pos.coords;
+
+      if (
+        !coords ||
+        !isValidFiniteNumber(coords.latitude, -90, 90) ||
+        !isValidFiniteNumber(coords.longitude, -180, 180)
+      ) {
+        // A single malformed reading must not wipe a still-valid fix.
+        if (state.gps === null) {
+          document.getElementById('diag-gps').textContent = 'وصلت قراءة GPS غير صالحة — يستمر البحث.';
+        }
+        return;
+      }
+      // NOTE: pos.timestamp is intentionally NOT compared with Date.now(): offline phones often have a
+      // drifting clock, and that comparison used to reject every valid fix forever.
+
+      const validAccuracyValue = isGpsAccuracyValid(coords.accuracy) ? coords.accuracy : null;
+
+      // "Moving" = reported speed OR displacement between consecutive fixes. Only a moving phone must see
+      // fresh fixes every few seconds; a phone that is standing still keeps its last fix valid.
+      const nowTs = performance.now();
+      let moving = isValidFiniteNumber(coords.speed, GPS_MOVING_MIN_SPEED_MS, 250);
+      if (!moving && state.gps !== null && state.lastGpsAt > 0) {
+        const dtSec = (nowTs - state.lastGpsAt) / 1000;
+        const disp = haversineDistance(state.gps.lat, state.gps.lon, coords.latitude, coords.longitude);
+        const accNow = isGpsAccuracyValid(coords.accuracy) ? coords.accuracy : 50;
+        if (dtSec > 0 && dtSec <= 15 && disp > Math.max(5, accNow) && disp / dtSec >= 1) moving = true;
+      }
+
+      state.gpsDenied = false;
+      state.gpsSignalLost = false;
+      state.gpsError = null;
+      state.gpsSearchSince = 0;
+      state.lastGpsAt = nowTs;
+      state.gps = {
+        moving,
+        lat: coords.latitude,
+        lon: coords.longitude,
+        accuracy: validAccuracyValue,
+        speed: coords.speed,
+        heading: coords.heading,
+        timestamp: pos.timestamp
+      };
+
+      // Valid GPS movement heading ONLY when accuracy is valid & <= 65m, speed >= 0.8 m/s, and heading is finite
+      const hasValidMovementHeading =
+        validAccuracyValue !== null &&
+        validAccuracyValue <= GPS_ARROW_MAX_ACCURACY_M &&
+        isValidFiniteNumber(coords.speed, GPS_MOVING_MIN_SPEED_MS, 250) &&
+        isValidFiniteNumber(coords.heading, 0, 360);
+
+      state.gpsHeading = hasValidMovementHeading ? normalizeAngle(coords.heading) : null;
+
+      if (!state.mapUserPos) {
+        state.mapUserPos = { lat: coords.latitude, lon: coords.longitude };
+        state.lastMapAccuracy = validAccuracyValue;
+      } else {
+        const moved = haversineDistance(state.mapUserPos.lat, state.mapUserPos.lon, coords.latitude, coords.longitude);
+        const isMoving = isValidFiniteNumber(coords.speed, GPS_MOVING_MIN_SPEED_MS, 250);
+        const muchBetterAccuracy =
+          validAccuracyValue !== null &&
+          (state.lastMapAccuracy === null || validAccuracyValue < state.lastMapAccuracy * 0.65);
+        if (moved >= MAP_MARKER_JITTER_M || isMoving || muchBetterAccuracy) {
+          state.mapUserPos = { lat: coords.latitude, lon: coords.longitude };
+          state.lastMapAccuracy = validAccuracyValue;
+        }
+      }
+
+      if (state.trackEnabled) {
+        maybeRecordTrackPoint(state.gps);
+      }
+
+      updateAllUI();
+      updateMapEntities();
+    }
+
+    function onGpsError(err) {
+      state.lastGpsEventAt = performance.now();
+
+      if (err.code === 1) {
+        // Permission denied: retrying is pointless until the user changes the permission.
+        state.gpsDenied = true;
+        if (state.watchId !== null) {
+          navigator.geolocation.clearWatch(state.watchId);
+          state.watchId = null;
+        }
+        handleGpsLost('تم رفض إذن الموقع (GPS) — يرجى تفعيل الموقع ومنح الإذن للمتصفح ثم الضغط على «تحديث GPS».', 'GPS: مرفوض');
+        return;
+      }
+
+      const msg = err.code === 3
+        ? 'لم تصل قراءة GPS جديدة بعد — يستمر البحث.'
+        : 'إشارة GPS غير متاحة مؤقتاً — فعّل GPS في الهاتف وكن في مكان مكشوف؛ يستمر البحث.';
+
+      if (state.gps === null) {
+        // Nothing to lose: this is still "searching", not a failure. The watch stays armed.
+        if (!state.gpsSearchSince) state.gpsSearchSince = performance.now();
+        state.gpsError = msg;
+        document.getElementById('diag-gps').textContent = msg;
+        refreshSearchingPill();
+      } else {
+        // A timeout/transient error must not erase a fix that is still fresh;
+        // checkGpsFreshness() expires it on its own (15 s while moving / 5 min while stationary).
+        document.getElementById('diag-gps').textContent = msg;
+      }
+    }
+
+    function startGPS() {
+      const gpsPill = document.getElementById('gps-pill');
+      const diagGps = document.getElementById('diag-gps');
+
+      if (!('geolocation' in navigator)) {
+        handleGpsLost('المتصفح لا يدعم خدمة تحديد المواقع GPS.', 'GPS: غير مدعوم');
+        return;
+      }
+
+      if (!isSecureAppContext()) {
+        state.gpsError = 'يتطلب GPS اتصالاً آمناً (HTTPS).';
+      }
+
+      state.gpsDenied = false;
+      state.lastGpsEventAt = performance.now();
+
+      if (!hasFreshGPS()) {
+        if (!state.gpsSearchSince) state.gpsSearchSince = performance.now();
+        gpsPill.textContent = 'GPS: جاري البحث...';
+        gpsPill.className = 'pill warn';
+        diagGps.textContent = 'GPS: جاري البحث عن إشارة حديثة...';
+      }
+
+      // Make-before-break: arm the new watch first, then drop the old one, so the
+      // location provider is never idle (an idle gap can restart a cold GPS search).
+      const previousWatch = state.watchId;
+      state.watchId = navigator.geolocation.watchPosition(onGpsSuccess, onGpsError, {
+        enableHighAccuracy: true,
+        maximumAge: 2000,
+        timeout: GPS_WATCH_TIMEOUT_MS
+      });
+      if (previousWatch !== null) {
+        navigator.geolocation.clearWatch(previousWatch);
+      }
+    }
+
+    // Re-arms a watch that went silent (screen lock, app switch, provider hiccup).
+    function gpsWatchdog() {
+      if (document.hidden || state.gpsDenied || !('geolocation' in navigator)) return;
+      const silentMs = performance.now() - state.lastGpsEventAt;
+      const limit = state.gps !== null ? GPS_WATCHDOG_MS : GPS_INITIAL_RESTART_MS;
+      if (silentMs > limit) {
+        startGPS();
+      } else {
+        refreshSearchingPill();
+      }
+      if (state.gps !== null && hasFreshGPS()) {
+        const ageSec = Math.round((performance.now() - state.lastGpsAt) / 1000);
+        if (ageSec > 30) {
+          document.getElementById('diag-gps').textContent =
+            `GPS: آخر قراءة قبل ${ageSec} ث (الهاتف ثابت) — ${state.gps.lat.toFixed(6)}°, ${state.gps.lon.toFixed(6)}°`;
+        }
+      }
+    }
+
+    function restartGPS() {
+      showToast('جارٍ إعادة البحث عن إشارة GPS...');
+      startGPS();
+    }
+
+    // ---------- Real Phone Compass (validated & tilt-compensated) ----------
+    let compassEventReceived = false;
+    let compassCheckTimer = null;
+
+    function getScreenAngle() {
+      if (screen.orientation && isValidFiniteNumber(screen.orientation.angle, -360, 360)) {
+        return screen.orientation.angle;
+      }
+      return isValidFiniteNumber(window.orientation, -360, 360) ? window.orientation : 0;
+    }
+
+    // Heading of the direction the user is facing, from the W3C rotation matrix (Z-X'-Y'').
+    // Flat phone  -> azimuth of the screen's top edge.
+    // Upright     -> azimuth of the back camera axis.
+    // The two are blended smoothly (no hard switch, no gimbal flip), and the screen rotation is
+    // applied as a vector so landscape works in both modes.
+    function computeTiltCompensatedHeading(alpha, beta, gamma) {
+      if (!isValidFiniteNumber(alpha, 0, 360)) return null;
+      const sa = getScreenAngle();
+
+      if (!(isValidFiniteNumber(beta, -180, 180) && isValidFiniteNumber(gamma, -90, 90))) {
+        return normalizeAngle(360 - alpha + sa);
+      }
+
+      const a = toRad(alpha), b = toRad(beta), g = toRad(gamma);
+      const cA = Math.cos(a), sA = Math.sin(a), cB = Math.cos(b), sB = Math.sin(b), cG = Math.cos(g), sG = Math.sin(g);
+
+      // Device axes expressed in Earth coordinates (East, North, Up).
+      const xE = cA * cG - sA * sB * sG, xN = cG * sA + cA * sB * sG;
+      const yE = -cB * sA,               yN = cA * cB;
+      const zE = cG * sA * sB + cA * sG, zN = sA * sG - cA * cG * sB;
+      const zUp = cB * cG;               // screen normal's vertical component
+
+      const t = toRad(sa);
+      const topE = Math.sin(t) * xE + Math.cos(t) * yE;   // screen top edge, horizontal part
+      const topN = Math.sin(t) * xN + Math.cos(t) * yN;
+      const backE = -zE, backN = -zN;                      // back camera axis, horizontal part
+
+      const c = Math.max(0, zUp);
+      const wBack = (1 - c) * (1 - c);
+      const east = c * topE + wBack * backE;
+      const north = c * topN + wBack * backN;
+      if (Math.hypot(east, north) < 0.05) return null;
+
+      const h = normalizeAngle(toDeg(Math.atan2(east, north)));
+      return Number.isFinite(h) ? h : null;
+    }
+
+    function acceptCompassReading(heading, source) {
+      if (!isValidFiniteNumber(heading, 0, 360)) return;
+      heading = normalizeAngle(heading + state.declination); // magnetic north -> true north
+      const prevSource = state.compassSource;
+      const wasUnavailable = state.rawCompassHeading === null;
+
+      compassEventReceived = true;
+      state.rawCompassHeading = heading;
+      state.lastCompassEventAt = performance.now();
+      state.compassSource = source;
+
+      if (wasUnavailable || prevSource !== source) {
+        updateCompassStatusText();
+      }
+    }
+
+    function handleOrientationAbsolute(e) {
+      if (e.absolute === false) return;
+      if (!isValidFiniteNumber(e.alpha, 0, 360)) return;
+      if (e.alpha === 0 && e.beta == null && e.gamma == null) return;
+
+      const heading = computeTiltCompensatedHeading(e.alpha, e.beta, e.gamma);
+      if (heading === null) return;
+
+      state.hasAbsoluteEvent = true;
+      acceptCompassReading(heading, 'absolute');
+    }
+
+    function handleOrientationStandard(e) {
+      if (state.hasAbsoluteEvent) return;
+
+      if (isValidFiniteNumber(e.webkitCompassHeading, 0, 360)) {
+        if (typeof e.webkitCompassAccuracy === 'number' && (!Number.isFinite(e.webkitCompassAccuracy) || e.webkitCompassAccuracy < 0)) return;
+        const heading = normalizeAngle(e.webkitCompassHeading + getScreenAngle());
+        acceptCompassReading(heading, 'webkit');
+      } else if (e.absolute === true && isValidFiniteNumber(e.alpha, 0, 360)) {
+        if (e.alpha === 0 && e.beta == null && e.gamma == null) return;
+        const heading = computeTiltCompensatedHeading(e.alpha, e.beta, e.gamma);
+        if (heading === null) return;
+        acceptCompassReading(heading, 'absolute');
+      }
+    }
+
+    function clearCompassReading(newSource) {
+      state.rawCompassHeading = null;
+      state.filteredCompassHeading = null;
+      state.lastCompassEventAt = 0;
+      state.compassSource = newSource;
+      updateCompassStatusText();
+    }
+
+    // Modern Chromium (and iOS) expose DeviceOrientationEvent.requestPermission. The old code treated the mere
+    // existence of that function as "iOS, permission needed" and returned WITHOUT attaching any listener, so the
+    // compass never started and the arrow stayed frozen until the user tapped the button. Listeners are now always
+    // attached; the permission request is only an additional, optional step.
+    let compassGestureHooked = false;
+
+    function canAskOrientationPermission() {
+      return typeof DeviceOrientationEvent !== 'undefined' &&
+        typeof DeviceOrientationEvent.requestPermission === 'function';
+    }
+
+    function hookCompassGestureRequest() {
+      if (compassGestureHooked || !canAskOrientationPermission()) return;
+      compassGestureHooked = true;
+      const types = ['pointerdown', 'touchend', 'click'];
+      const handler = () => {
+        types.forEach((t) => window.removeEventListener(t, handler, true));
+        if (compassEventReceived) return;
+        try {
+          Promise.resolve(DeviceOrientationEvent.requestPermission()).catch(() => {});
+        } catch { /* not allowed here */ }
+      };
+      types.forEach((t) => window.addEventListener(t, handler, true));
+    }
+
+    function initCompass() {
+      if (!('ondeviceorientationabsolute' in window) && !('ondeviceorientation' in window)) {
+        clearCompassReading('unsupported');
+        return;
+      }
+
+      state.compassSource = 'waiting';
+      window.removeEventListener('deviceorientationabsolute', handleOrientationAbsolute, true);
+      window.removeEventListener('deviceorientation', handleOrientationStandard, true);
+      window.addEventListener('deviceorientationabsolute', handleOrientationAbsolute, true);
+      window.addEventListener('deviceorientation', handleOrientationStandard, true);
+      hookCompassGestureRequest();
+
+      clearTimeout(compassCheckTimer);
+      compassCheckTimer = setTimeout(() => {
+        if (!compassEventReceived) {
+          clearCompassReading(canAskOrientationPermission() ? 'permission_needed' : 'unsupported');
+        }
+      }, 3000);
+
+      updateCompassStatusText();
+    }
+
+    async function requestCompassAccess() {
+      try {
+        if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res !== 'granted') {
+            clearCompassReading('permission_needed');
+            showToast('لم يتم منح إذن البوصلة');
+            return;
+          }
+        }
+        compassEventReceived = false;
+        state.hasAbsoluteEvent = false;
+        state.rawCompassHeading = null;
+        state.filteredCompassHeading = null;
+        state.lastCompassEventAt = 0;
+        window.removeEventListener('deviceorientationabsolute', handleOrientationAbsolute, true);
+        window.removeEventListener('deviceorientation', handleOrientationStandard, true);
+        window.addEventListener('deviceorientationabsolute', handleOrientationAbsolute, true);
+        window.addEventListener('deviceorientation', handleOrientationStandard, true);
+        state.compassSource = 'waiting';
+        showToast('تم تفعيل الاستماع لمستشعر البوصلة');
+
+        clearTimeout(compassCheckTimer);
+        compassCheckTimer = setTimeout(() => {
+          if (!compassEventReceived) {
+            clearCompassReading('unsupported');
+          }
+        }, 2500);
+        updateCompassStatusText();
+      } catch {
+        clearCompassReading('unsupported');
+        showToast('تعذر الوصول إلى مستشعر البوصلة على هذا الجهاز');
+      }
+    }
+
+    // ---------- Active Heading Source Resolution (Strict Separation) ----------
+    function hasFreshCompass() {
+      return (
+        state.rawCompassHeading !== null &&
+        state.lastCompassEventAt > 0 &&
+        performance.now() - state.lastCompassEventAt <= COMPASS_STALE_MS
+      );
+    }
+
+    function getHeadingReference() {
+      if (hasFreshCompass()) {
+        const h = state.filteredCompassHeading !== null ? state.filteredCompassHeading : state.rawCompassHeading;
+        if (isValidFiniteNumber(h, 0, 360)) {
+          return { heading: h, source: 'compass' };
+        }
+      }
+      if (hasReliableGpsAccuracy() && isValidFiniteNumber(state.gpsHeading, 0, 360)) {
+        return { heading: state.gpsHeading, source: 'gps' };
+      }
+      return { heading: null, source: 'unavailable' };
+    }
+
+    // ---------- Time-Based Smooth Animation Loop ----------
+    let lastAnimTime = performance.now();
+    let lastHeadingTextUpdate = 0;
+    let displayHeading = null;
+    let smoothedBearing = null;
+    let arrowWasActive = false;
+
+    function animationLoop(now) {
+      const dt = Math.min(Math.max((now - lastAnimTime) / 1000, 0.001), 0.1);
+      lastAnimTime = now;
+
+      checkGpsFreshness();
+      if (state.rawCompassHeading !== null && !hasFreshCompass()) {
+        clearCompassReading('waiting');
+      }
+
+      if (state.rawCompassHeading !== null) {
+        if (state.filteredCompassHeading === null) {
+          state.filteredCompassHeading = state.rawCompassHeading;
+        } else {
+          // Single noise-filter stage, no dead zone (a dead zone makes the dial move in steps).
+          const sensorDiff = shortestAngleDiff(state.filteredCompassHeading, state.rawCompassHeading);
+          const absSensorDiff = Math.abs(sensorDiff);
+          const sensorTau = absSensorDiff >= 12 ? 0.03 : absSensorDiff >= 4 ? 0.05 : absSensorDiff >= 1.5 ? 0.09 : 0.18;
+          state.filteredCompassHeading = normalizeAngle(state.filteredCompassHeading + sensorDiff * (1 - Math.exp(-dt / sensorTau)));
+        }
+      }
+
+      const ref = getHeadingReference();
+      const ring = document.getElementById('compass-ring');
+      const rotator = document.getElementById('arrow-rotator');
+      const target = getActiveTarget();
+      const arrowHasFreshFix = !!target && hasFreshGPS() && !state.gpsSignalLost &&
+        isArrowAccuracyOk(haversineDistance(state.gps.lat, state.gps.lon, target.lat, target.lon));
+      const arrowHasStaleFix = !!target && state.gps !== null && !hasFreshGPS() && arrowWasActive;
+      const arrowOk = arrowHasFreshFix;
+
+      if (ref.source !== 'unavailable') {
+        ring.classList.remove('dimmed');
+        // Tiny second stage only to ease source switches (compass <-> GPS); adds ~25 ms of lag.
+        if (displayHeading === null) {
+          displayHeading = ref.heading;
+        } else {
+          const hd = shortestAngleDiff(displayHeading, ref.heading);
+          const hTau = Math.abs(hd) > 30 ? 0.05 : 0.025;
+          displayHeading = normalizeAngle(displayHeading + hd * (1 - Math.exp(-dt / hTau)));
+        }
+        state.currentRingAngle = normalizeAngle(-displayHeading);
+        ring.style.transform = `rotate(${state.currentRingAngle.toFixed(2)}deg)`;
+      } else {
+        displayHeading = null;
+        ring.classList.add('dimmed');
+      }
+
+      if (arrowOk && displayHeading !== null) {
+        rotator.classList.remove('inactive');
+        const bearing = calculateBearing(state.gps.lat, state.gps.lon, target.lat, target.lon);
+        // Only the bearing (GPS-driven, jittery) is smoothed; the phone heading is NOT smoothed again,
+        // so the arrow stays locked to the dial while the phone rotates.
+        if (smoothedBearing === null || !arrowWasActive) {
+          smoothedBearing = bearing;
+        } else {
+          const bd = shortestAngleDiff(smoothedBearing, bearing);
+          smoothedBearing = normalizeAngle(smoothedBearing + bd * (1 - Math.exp(-dt / 0.3)));
+        }
+        state.currentArrowAngle = normalizeAngle(smoothedBearing - displayHeading);
+        rotator.style.transform = `rotate(${state.currentArrowAngle.toFixed(2)}deg)`;
+        arrowWasActive = true;
+      } else if (arrowHasStaleFix) {
+        // Keep the last rendered direction visible without pretending it is live.
+        rotator.classList.remove('inactive');
+      } else {
+        rotator.classList.add('inactive');
+        arrowWasActive = false;
+        smoothedBearing = null;
+      }
+
+      if (now - lastHeadingTextUpdate > 120) {
+        lastHeadingTextUpdate = now;
+        const phoneHeadingPill = document.getElementById('phone-heading-pill');
+        if (ref.source === 'compass') {
+          const deg = Math.round(ref.heading);
+          phoneHeadingPill.textContent = `اتجاه الهاتف (البوصلة): ${deg}° ${bearingToArabic(deg)}`;
+        } else if (ref.source === 'gps') {
+          const deg = Math.round(ref.heading);
+          phoneHeadingPill.textContent = `اتجاه الحركة (GPS): ${deg}° ${bearingToArabic(deg)}`;
+        } else {
+          phoneHeadingPill.textContent = 'اتجاه الهاتف: غير معروف';
+        }
+      }
+
+      requestAnimationFrame(animationLoop);
+    }
+
+    // ---------- UI Updates ----------
+    function updateCompassStatusText() {
+      const note = document.getElementById('compass-note');
+      const srcPill = document.getElementById('direction-source-pill');
+      const btnEnable = document.getElementById('btn-enable-compass');
+      const diag = document.getElementById('diag-compass');
+      const accWarn = getAccuracyWarningMessage();
+
+      if (hasFreshCompass()) {
+        srcPill.className = 'pill ok';
+        srcPill.textContent = 'مصدر الاتجاه: بوصلة الهاتف';
+        btnEnable.style.display = 'none';
+        diag.textContent = `البوصلة: نشطة (${state.compassSource})`;
+
+        if (accWarn) {
+          note.className = 'compass-status-note pill err';
+          note.textContent = accWarn;
+        } else {
+          note.className = 'compass-status-note pill ok';
+          note.textContent = 'البوصلة نشطة — حلقة الدرجات تدور مع اتجاه الهاتف';
+        }
+      } else if (hasReliableGpsAccuracy() && state.gpsHeading !== null) {
+        srcPill.className = 'pill warn';
+        srcPill.textContent = 'مصدر الاتجاه: حركة GPS (مؤقت)';
+        note.className = 'compass-status-note pill warn';
+        note.textContent = 'السهم يعتمد على اتجاه الحركة عبر GPS وليس على بوصلة الهاتف';
+        btnEnable.style.display = state.compassSource === 'permission_needed' ? 'inline-flex' : 'none';
+        diag.textContent = 'البوصلة: غير متاحة، يُستخدم اتجاه الحركة من GPS مؤقتاً.';
+      } else if (state.compassSource === 'permission_needed') {
+        btnEnable.textContent = '🧭 تفعيل البوصلة';
+        srcPill.className = 'pill err';
+        srcPill.textContent = 'مصدر الاتجاه: غير متاح';
+        note.className = 'compass-status-note pill err';
+        note.textContent = accWarn || 'اتجاه الهاتف غير معروف، البوصلة غير متاحة. لا تعتمد على السهم حالياً';
+        btnEnable.style.display = 'inline-flex';
+        diag.textContent = 'البوصلة: بانتظار منح الإذن من المستخدم.';
+      } else if (state.compassSource === 'waiting') {
+        srcPill.className = 'pill warn';
+        srcPill.textContent = 'مصدر الاتجاه: جاري الفحص...';
+        note.className = 'compass-status-note pill warn';
+        note.textContent = accWarn || 'اتجاه الهاتف غير معروف، جاري انتظار قراءة البوصلة... لا تعتمد على السهم حالياً';
+        btnEnable.style.display = 'none';
+        diag.textContent = 'البوصلة: جاري البحث عن إشارة المستشعر...';
+      } else {
+        srcPill.className = 'pill err';
+        srcPill.textContent = 'مصدر الاتجاه: غير متاح';
+        note.className = 'compass-status-note pill err';
+        note.textContent = accWarn || 'لم تصل قراءة من بوصلة الهاتف. اضغط لإعادة تشغيل مستشعر الاتجاه.';
+        btnEnable.textContent = '🧭 إعادة تشغيل البوصلة';
+        btnEnable.style.display = 'inline-flex';
+        diag.textContent = 'البوصلة: لم تصل قراءة صالحة؛ يمكن إعادة تهيئة الاستماع للمستشعر من زر الشاشة.';
+      }
+      updateNavigationMath();
+    }
+
+    function updateNavigationMath() {
+      const target = getActiveTarget();
+      const targetNameEl = document.getElementById('active-target-name');
+      const targetCoordsEl = document.getElementById('active-target-coords');
+      const distMain = document.getElementById('distance-main');
+      const distSub = document.getElementById('distance-sub');
+      const mBearing = document.getElementById('metric-bearing');
+      const mAcc = document.getElementById('metric-accuracy');
+      const mSpeed = document.getElementById('metric-speed');
+      const rotator = document.getElementById('arrow-rotator');
+      const ref = getHeadingReference();
+      const gpsReady = hasFreshGPS() && !state.gpsSignalLost;
+
+      if (target) {
+        targetNameEl.textContent = target.name;
+        targetCoordsEl.textContent = `${target.lat.toFixed(5)}°, ${target.lon.toFixed(5)}°`;
+      } else {
+        targetNameEl.textContent = 'لم يتم اختيار وجهة بعد';
+        targetCoordsEl.textContent = 'احفظ موقعك الحالي أو أدخل إحداثيات وجهة';
+      }
+
+      if (gpsReady) {
+        if (!isGpsAccuracyValid(state.gps.accuracy)) {
+          mAcc.textContent = 'غير معروفة';
+          mAcc.className = 'metric-v err';
+        } else {
+          const acc = Math.round(state.gps.accuracy);
+          if (acc > GPS_ARROW_MAX_ACCURACY_M) {
+            mAcc.textContent = `±${acc} م (ضعيفة جداً)`;
+            mAcc.className = 'metric-v err';
+          } else if (acc > 40) {
+            mAcc.textContent = `±${acc} م (ضعيفة)`;
+            mAcc.className = 'metric-v warn';
+          } else if (acc > 18) {
+            mAcc.textContent = `±${acc} م`;
+            mAcc.className = 'metric-v warn';
+          } else {
+            mAcc.textContent = `±${acc} م`;
+            mAcc.className = 'metric-v';
+          }
+        }
+        const kmh = state.gps.speed != null && !isNaN(state.gps.speed) ? (state.gps.speed * 3.6).toFixed(1) : '0.0';
+        mSpeed.textContent = `${kmh} كم/س`;
+      } else {
+        mAcc.textContent = '--';
+        mAcc.className = 'metric-v';
+        mSpeed.textContent = '--';
+      }
+
+      if (gpsReady && target) {
+        const dist = haversineDistance(state.gps.lat, state.gps.lon, target.lat, target.lon);
+        const bearing = calculateBearing(state.gps.lat, state.gps.lon, target.lat, target.lon);
+
+        distMain.textContent = formatDistance(dist);
+        mBearing.textContent = `${Math.round(bearing)}° ${bearingToArabic(bearing)}`;
+
+        if (!isArrowAccuracyOk(dist)) {
+          distSub.textContent = getAccuracyWarningMessage();
+          rotator.classList.add('inactive');
+        } else if (ref.source === 'unavailable') {
+          distSub.textContent = 'المسافة بخط مستقيم (السهم متوقف لعدم توفر اتجاه الهاتف)';
+          rotator.classList.add('inactive');
+        } else {
+          distSub.textContent = dist < 20
+            ? 'لقد وصلت تقريباً إلى الوجهة!'
+            : state.gps.accuracy > 40
+              ? `المسافة بخط مستقيم (تنبيه: دقة GPS ضعيفة ±${Math.round(state.gps.accuracy)} م)`
+              : 'المسافة المتبقية بخط مستقيم';
+          rotator.classList.remove('inactive');
+        }
+      } else if (state.gps !== null && target) {
+        const dist = haversineDistance(state.gps.lat, state.gps.lon, target.lat, target.lon);
+        const bearing = calculateBearing(state.gps.lat, state.gps.lon, target.lat, target.lon);
+        distMain.textContent = formatDistance(dist);
+        mBearing.textContent = `${Math.round(bearing)}° ${bearingToArabic(bearing)}`;
+        distSub.textContent = 'قراءة قديمة — السهم يحتفظ بآخر اتجاه، لا تعتمد على المسافة حتى عودة GPS';
+      } else {
+        distMain.textContent = '--';
+        distSub.textContent = !gpsReady
+          ? (state.gpsError || 'إشارة GPS غير متاحة حالياً — في انتظار قراءة جديدة صالحة...')
+          : 'اختر وجهة ليظهر الاتجاه والمسافة';
+        mBearing.textContent = '--';
+        rotator.classList.add('inactive');
+      }
+    }
+
+    function updateAllUI() {
+      const gpsPill = document.getElementById('gps-pill');
+      const diagGps = document.getElementById('diag-gps');
+      const myCoords = document.getElementById('my-coords-display');
+      const btnSaveHere = document.getElementById('btn-save-here');
+
+      if (hasFreshGPS() && !state.gpsSignalLost) {
+        let accLabel = 'دقة غير معروفة';
+        if (!isGpsAccuracyValid(state.gps.accuracy)) {
+          gpsPill.textContent = 'GPS: دقة غير معروفة';
+          gpsPill.className = 'pill err';
+        } else {
+          const acc = Math.round(state.gps.accuracy);
+          accLabel = `±${acc} م`;
+          if (acc <= 18) {
+            gpsPill.textContent = `GPS متصل (±${acc} م)`;
+            gpsPill.className = 'pill ok';
+          } else if (acc <= 40) {
+            gpsPill.textContent = `GPS متوسط (±${acc} م)`;
+            gpsPill.className = 'pill warn';
+          } else if (acc <= GPS_ARROW_MAX_ACCURACY_M) {
+            gpsPill.textContent = `GPS ضعيف (±${acc} م)`;
+            gpsPill.className = 'pill warn';
+          } else {
+            gpsPill.textContent = `GPS ضعيف جداً (±${acc} م)`;
+            gpsPill.className = 'pill err';
+          }
+        }
+        const coordStr = `${state.gps.lat.toFixed(6)}°, ${state.gps.lon.toFixed(6)}° (${accLabel})`;
+        myCoords.textContent = coordStr;
+        diagGps.textContent = `GPS: متصل — ${coordStr}`;
+        btnSaveHere.disabled = false;
+      } else {
+        if (state.gpsSignalLost && hasFreshGPS()) {
+          gpsPill.textContent = 'GPS: الإشارة متقطعة';
+          gpsPill.className = 'pill warn';
+        }
+        if (state.gps !== null) {
+          const ageSec = Math.max(0, Math.round((performance.now() - state.lastGpsAt) / 1000));
+          myCoords.textContent = `آخر إحداثية معروفة (قديمة منذ ${ageSec} ث): ${state.gps.lat.toFixed(6)}°, ${state.gps.lon.toFixed(6)}° — ${state.gpsError || 'الإشارة ضعيفة'}`;
+        } else {
+          myCoords.textContent = state.gpsError || 'إشارة GPS غير متاحة حالياً — في انتظار قراءة صالحة...';
+        }
+        btnSaveHere.disabled = true;
+      }
+
+      updateCompassStatusText();
+      renderLocationsList();
+      updateTrackUI();
+      updateMapHeader();
+    }
+
+    function updateNetworkPill() {
+      const netPill = document.getElementById('net-pill');
+      if (navigator.onLine) {
+        netPill.textContent = 'متصل بالإنترنت';
+        netPill.className = 'pill ok';
+      } else {
+        netPill.textContent = 'بدون إنترنت';
+        netPill.className = 'pill warn';
+      }
+      updateMapOfflineState();
+    }
+
+    // ---------- Saved Locations ----------
+    function renderLocationsList() {
+      const container = document.getElementById('locations-list');
+      if (!state.locations.length) {
+        container.innerHTML = `
+          <div style="text-align:center; color:var(--text-muted); padding:18px 10px; border:1px dashed var(--border); border-radius:12px;">
+            لا توجد إحداثيات محفوظة بعد. سجّل موقعك الحالي أو أدخل الإحداثيات يدوياً.
+          </div>`;
+        return;
+      }
+
+      const gpsReady = hasFreshGPS() && !state.gpsSignalLost;
+
+      container.innerHTML = state.locations.map(loc => {
+        const isSel = loc.id === state.activeTargetId;
+        let distText = '--';
+        if (gpsReady) {
+          const d = haversineDistance(state.gps.lat, state.gps.lon, loc.lat, loc.lon);
+          const b = Math.round(calculateBearing(state.gps.lat, state.gps.lon, loc.lat, loc.lon));
+          distText = `${formatDistance(d)} • ${b}°`;
+        }
+        return `
+          <div class="loc-item ${isSel ? 'selected' : ''}">
+            <div class="loc-head">
+              <div>
+                <div class="loc-title">${escapeHtml(loc.name)} ${isSel ? '⭐' : ''}</div>
+              </div>
+              <div class="loc-menu-wrap">
+                <button class="loc-menu-trigger" aria-label="خيارات الموقع" aria-expanded="false" onclick="toggleLocationMenu(event, '${loc.id}')">⋮</button>
+                <div class="loc-menu" id="loc-menu-${loc.id}">
+                  <button type="button" onclick="event.stopPropagation(); showLocationDetails('${loc.id}'); closeLocationMenus();">ℹ️ التفاصيل</button>
+                  <button type="button" class="delete-option" onclick="event.stopPropagation(); closeLocationMenus(); askDeleteLocation('${loc.id}')">🗑️ حذف الموقع</button>
+                </div>
+              </div>
+            </div>
+            <div class="loc-actions">
+              <button class="btn btn-sm ${isSel ? 'btn-primary' : 'btn-outline-orange'}" onclick="selectTarget('${loc.id}')">
+                ${isSel ? '✓ الوجهة الحالية' : '🧭 تحديد كوجهة'}
+              </button>
+              <button class="btn btn-sm" onclick="showLocationDetails('${loc.id}')">عرض التفاصيل</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+
+    function closeLocationMenus() {
+      document.querySelectorAll('.loc-menu.open').forEach(menu => menu.classList.remove('open'));
+      document.querySelectorAll('.loc-menu-trigger[aria-expanded="true"]').forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+    }
+
+    function toggleLocationMenu(event, id) {
+      event.stopPropagation();
+      const menu = document.getElementById(`loc-menu-${id}`);
+      const trigger = event.currentTarget;
+      const willOpen = !menu.classList.contains('open');
+      closeLocationMenus();
+      if (willOpen) {
+        menu.classList.add('open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    document.addEventListener('pointerdown', event => {
+      if (!event.target.closest('.loc-menu-wrap')) closeLocationMenus();
+    }, true);
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function showLocationDetails(id) {
+      const loc = state.locations.find(item => item.id === id);
+      if (!loc) return;
+      state.detailLocationId = id;
+      document.getElementById('location-details-title').textContent = loc.name || 'تفاصيل الموقع';
+      document.getElementById('location-details-coords').textContent = `${loc.lat.toFixed(6)}°, ${loc.lon.toFixed(6)}°`;
+      let extra = 'إحداثيات محفوظة';
+      if (hasFreshGPS() && !state.gpsSignalLost) {
+        const d = haversineDistance(state.gps.lat, state.gps.lon, loc.lat, loc.lon);
+        const b = Math.round(calculateBearing(state.gps.lat, state.gps.lon, loc.lat, loc.lon));
+        extra += ` • المسافة: ${formatDistance(d)} • الاتجاه: ${b}°`;
+      }
+      document.getElementById('location-details-extra').textContent = extra;
+      openModal('modal-location-details');
+    }
+
+    function getLocationShareText() {
+      const loc = state.locations.find(item => item.id === state.detailLocationId);
+      if (!loc) return '';
+      return `${loc.name || 'موقع محفوظ'}\n${loc.lat.toFixed(6)}, ${loc.lon.toFixed(6)}\nhttps://maps.google.com/?q=${loc.lat},${loc.lon}`;
+    }
+
+    async function copyLocationDetails() {
+      const text = getLocationShareText();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('تم نسخ الإحداثيات');
+      } catch (e) {
+        const field = document.createElement('textarea');
+        field.value = text; document.body.appendChild(field); field.select();
+        try { document.execCommand('copy'); showToast('تم نسخ الإحداثيات'); }
+        catch (_) { showToast('تعذر النسخ على هذا الجهاز'); }
+        field.remove();
+      }
+    }
+
+    async function shareLocationDetails() {
+      const text = getLocationShareText();
+      if (!text) return;
+      if (navigator.share) {
+        try { await navigator.share({ title: 'موقع من السهم الصحراوي', text }); }
+        catch (e) { if (e.name !== 'AbortError') showToast('تعذرت المشاركة'); }
+      } else {
+        await copyLocationDetails();
+      }
+    }
+
+    function selectTarget(id) {
+      state.activeTargetId = id;
+      saveLocationsToStorage();
+      updateAllUI();
+      updateMapEntities();
+      switchView('arrow');
+      const loc = getActiveTarget();
+      if (loc) showToast(`تم تحديد الوجهة: ${loc.name}`);
+    }
+
+    function viewLocationOnMap(id) {
+      state.activeTargetId = id;
+      saveLocationsToStorage();
+      updateAllUI();
+      switchView('map');
+      setTimeout(centerMapOnTarget, 250);
+    }
+
+    function askDeleteLocation(id) {
+      const loc = state.locations.find(l => l.id === id);
+      if (!loc) return;
+      openConfirm('حذف الموقع', `هل تريد حذف الموقع «${loc.name}» نهائياً؟`, () => {
+        state.locations = state.locations.filter(l => l.id !== id);
+        if (state.activeTargetId === id) {
+          state.activeTargetId = state.locations[0]?.id || null;
+        }
+        saveLocationsToStorage();
+        updateAllUI();
+        updateMapEntities();
+        showToast('تم حذف الموقع');
+      });
+    }
+
+    // ---------- Modals: Save & Manual ----------
+    function openSaveCurrentModal() {
+      if (!hasFreshGPS()) {
+        showToast('لا يمكن الحفظ قبل توفر إشارة GPS حديثة وصالحة');
+        return;
+      }
+      document.getElementById('save-modal-coords').textContent =
+        `${state.gps.lat.toFixed(6)}°, ${state.gps.lon.toFixed(6)}°`;
+      document.getElementById('save-name-input').value = '';
+      openModal('modal-save');
+      setTimeout(() => document.getElementById('save-name-input').focus(), 120);
+    }
+
+    function setQuickName(name) {
+      document.getElementById('save-name-input').value = name;
+    }
+
+    function confirmSaveCurrent() {
+      if (!hasFreshGPS()) {
+        showToast('انقطعت إشارة GPS — انتظر وصول قراءة جديدة صالحة');
+        return;
+      }
+      let name = document.getElementById('save-name-input').value.trim();
+      if (!name) {
+        const now = new Date();
+        name = `موقع ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+      }
+      const newLoc = {
+        id: 'loc_' + Date.now(),
+        name,
+        lat: state.gps.lat,
+        lon: state.gps.lon,
+        createdAt: Date.now()
+      };
+      state.locations.unshift(newLoc);
+      state.activeTargetId = newLoc.id;
+      saveLocationsToStorage();
+      closeModal('modal-save');
+      updateAllUI();
+      updateMapEntities();
+      showToast(`تم حفظ «${name}» وتحديده كوجهة`);
+    }
+
+    function openManualModal() {
+      document.getElementById('manual-paste').value = '';
+      document.getElementById('manual-lat').value = '';
+      document.getElementById('manual-lon').value = '';
+      document.getElementById('manual-name').value = '';
+      openModal('modal-manual');
+    }
+
+    function tryParseCombinedCoords(raw) {
+      const cleaned = normalizeDigits(raw);
+      const match = cleaned.match(/(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)/);
+      if (match) {
+        document.getElementById('manual-lat').value = match[1];
+        document.getElementById('manual-lon').value = match[2];
+      }
+    }
+
+    function confirmSaveManual() {
+      const lat = parseFloat(normalizeDigits(document.getElementById('manual-lat').value));
+      const lon = parseFloat(normalizeDigits(document.getElementById('manual-lon').value));
+      let name = document.getElementById('manual-name').value.trim();
+
+      if (isNaN(lat) || lat < -90 || lat > 90) {
+        showToast('خط العرض غير صحيح (يجب أن يكون بين -90 و 90)');
+        return;
+      }
+      if (isNaN(lon) || lon < -180 || lon > 180) {
+        showToast('خط الطول غير صحيح (يجب أن يكون بين -180 و 180)');
+        return;
+      }
+      if (!name) {
+        name = `إحداثيات (${lat.toFixed(3)}, ${lon.toFixed(3)})`;
+      }
+
+      const newLoc = {
+        id: 'loc_' + Date.now(),
+        name,
+        lat,
+        lon,
+        createdAt: Date.now()
+      };
+      state.locations.unshift(newLoc);
+      state.activeTargetId = newLoc.id;
+      saveLocationsToStorage();
+      closeModal('modal-manual');
+      updateAllUI();
+      updateMapEntities();
+      switchView('arrow');
+      showToast(`تم حفظ «${name}» وتحديد الوجهة`);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function openConfirm(title, msg, onYes) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-msg').textContent = msg;
+      const yesBtn = document.getElementById('confirm-yes-btn');
+      yesBtn.onclick = () => {
+        closeModal('modal-confirm');
+        onYes();
+      };
+      openModal('modal-confirm');
+    }
+
+    // ---------- Track Recording (Optional, OFF by default) ----------
+    function toggleTrackRecording() {
+      state.trackEnabled = !state.trackEnabled;
+      if (state.trackEnabled && hasFreshGPS()) {
+        maybeRecordTrackPoint(state.gps, true);
+      }
+      updateTrackUI();
+      showToast(state.trackEnabled ? 'بدأ تسجيل خط السير' : 'تم إيقاف تسجيل خط السير');
+    }
+
+    function maybeRecordTrackPoint(gps, force = false) {
+      if (!isGpsAccuracyValid(gps.accuracy) || gps.accuracy > 100) return;
+      const last = state.trackPoints[state.trackPoints.length - 1];
+      if (!last || force || haversineDistance(last.lat, last.lon, gps.lat, gps.lon) >= 12) {
+        state.trackPoints.push({
+          lat: gps.lat,
+          lon: gps.lon,
+          t: Date.now()
+        });
+        saveTrackToStorage();
+        updateTrackUI();
+        updateMapEntities();
+      }
+    }
+
+    function calculateTrackDistance() {
+      let total = 0;
+      for (let i = 1; i < state.trackPoints.length; i++) {
+        total += haversineDistance(
+          state.trackPoints[i - 1].lat, state.trackPoints[i - 1].lon,
+          state.trackPoints[i].lat, state.trackPoints[i].lon
+        );
+      }
+      return total;
+    }
+
+    function updateTrackUI() {
+      const b1 = document.getElementById('btn-track-toggle');
+      const b2 = document.getElementById('btn-track-toggle-2');
+      const mini = document.getElementById('track-summary-mini');
+      const stats = document.getElementById('track-stats');
+      const count = state.trackPoints.length;
+      const dist = formatDistance(calculateTrackDistance());
+
+      [b1, b2].forEach(b => {
+        if (!b) return;
+        b.className = `switch-btn ${state.trackEnabled ? 'on' : 'off'}`;
+        b.textContent = state.trackEnabled ? 'قيد التسجيل' : 'متوقف';
+      });
+
+      if (mini) mini.textContent = state.trackEnabled
+        ? `يعمل الآن • ${count} نقطة (${dist})`
+        : `متوقف افتراضياً • ${count} نقطة`;
+      if (stats) stats.textContent = `النقاط المسجلة: ${count} • المسافة المقطوعة: ${dist}`;
+    }
+
+    function confirmClearTrack() {
+      if (!state.trackPoints.length) {
+        showToast('المسار فارغ بالفعل');
+        return;
+      }
+      openConfirm('مسح خط السير', 'هل تريد مسح جميع نقاط المسار المسجلة؟', () => {
+        state.trackPoints = [];
+        saveTrackToStorage();
+        updateTrackUI();
+        updateMapEntities();
+        showToast('تم مسح خط السير');
+      });
+    }
+
+    function exportTrackGPX() {
+      if (!state.trackPoints.length) {
+        showToast('لا توجد نقاط مسجلة لتصديرها');
+        return;
+      }
+      const trkpts = state.trackPoints.map(p =>
+        `      <trkpt lat="${p.lat}" lon="${p.lon}"><time>${new Date(p.t).toISOString()}</time></trkpt>`
+      ).join('\n');
+      const gpx = `<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="السهم الصحراوي – Desert Arrow">
+  <trk>
+    <name>السهم الصحراوي – Desert Arrow</name>
+    <trkseg>
+${trkpts}
+    </trkseg>
+  </trk>
+</gpx>`;
+      const blob = new Blob([gpx], { type: 'application/gpx+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `desert-arrow-track-${new Date().toISOString().slice(0, 10)}.gpx`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تنزيل ملف المسار (GPX)');
+    }
+
+    // ---------- OpenStreetMap (Leaflet Lazy & Offline-Safe) ----------
+    function updateMapHeader() {
+      const target = getActiveTarget();
+      const titleEl = document.getElementById('map-target-title');
+      const badgeEl = document.getElementById('map-distance-badge');
+      if (target) {
+        titleEl.textContent = `الوجهة: ${target.name}`;
+        if (hasFreshGPS()) {
+          const d = haversineDistance(state.gps.lat, state.gps.lon, target.lat, target.lon);
+          badgeEl.textContent = formatDistance(d);
+        } else {
+          badgeEl.textContent = '--';
+        }
+      } else {
+        titleEl.textContent = 'الخريطة';
+        badgeEl.textContent = 'لا توجد وجهة';
+      }
+    }
+
+    function setMapLoadStatus(message) {
+      const el = document.getElementById('map-load-status');
+      if (el) el.textContent = message;
+    }
+
+    function updateMapOfflineState() {
+      const overlay = document.getElementById('map-offline-overlay');
+      // لا نغطي الخريطة بعد إنشائها عند انقطاع الشبكة؛ قد تبقى بعض البلاطات في ذاكرة المتصفح.
+      overlay.classList.toggle('show', !navigator.onLine && !state.map && typeof L === 'undefined');
+      if (!navigator.onLine) setMapLoadStatus('دون إنترنت — قد تظهر البلاطات المحفوظة مؤقتاً');
+      else if (state.map) setMapLoadStatus('متصل — يتم تحميل الخريطة');
+      else setMapLoadStatus('متصل — جاهز لتحميل الخريطة');
+    }
+
+    function retryMapLoad() {
+      const overlay = document.getElementById('map-offline-overlay');
+      overlay.classList.remove('show');
+      state.leafletLoading = false;
+      if (state.map) {
+        state.map.invalidateSize();
+        if (state.mapTileLayer) state.mapTileLayer.redraw();
+      } else {
+        ensureLeafletAndMap();
+      }
+    }
+
+    function ensureLeafletAndMap() {
+      updateMapOfflineState();
+      if (!navigator.onLine && typeof L === 'undefined') return;
+
+      if (typeof L !== 'undefined') {
+        state.leafletLoaded = true;
+        initMapInstance();
+        return;
+      }
+
+      if (state.leafletLoading) return;
+      state.leafletLoading = true;
+      setMapLoadStatus('جارٍ تحميل مكتبة الخريطة…');
+
+      let css = document.querySelector('link[data-desert-leaflet="1"]');
+      if (!css) {
+        css = document.createElement('link');
+        css.rel = 'stylesheet';
+        css.dataset.desertLeaflet = '1';
+        css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        document.head.appendChild(css);
+      }
+
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.onload = () => {
+        state.leafletLoading = false;
+        state.leafletLoaded = true;
+        document.getElementById('map-offline-overlay').classList.remove('show');
+        initMapInstance();
+      };
+      script.onerror = () => {
+        state.leafletLoading = false;
+        setMapLoadStatus('فشل تحميل مكتبة الخريطة — اضغط إعادة المحاولة');
+        document.getElementById('map-offline-overlay').classList.add('show');
+      };
+      document.head.appendChild(script);
+    }
+
+    function initMapInstance() {
+      if (state.map || typeof L === 'undefined') {
+        if (state.map) {
+          setTimeout(() => state.map.invalidateSize(), 120);
+          updateMapEntities();
+        }
+        return;
+      }
+
+      const uPos = hasFreshGPS() ? (state.mapUserPos || state.gps) : null;
+      const initialCenter = uPos
+        ? [uPos.lat, uPos.lon]
+        : getActiveTarget()
+          ? [getActiveTarget().lat, getActiveTarget().lon]
+          : [20, 20];
+      const initialZoom = (uPos || getActiveTarget()) ? 13 : 2;
+
+      state.map = L.map('osm-map', { zoomControl: true }).setView(initialCenter, initialZoom);
+
+      setMapBaseLayer(state.mapBaseLayer || 'street');
+      updateMapEntities();
+      setTimeout(() => state.map.invalidateSize(), 180);
+    }
+
+    function setMapBaseLayer(kind) {
+      if (kind !== 'street' && kind !== 'satellite') return;
+      state.mapBaseLayer = kind;
+      const streetBtn = document.getElementById('map-layer-street');
+      const satBtn = document.getElementById('map-layer-satellite');
+      if (streetBtn) streetBtn.classList.toggle('active-layer', kind === 'street');
+      if (satBtn) satBtn.classList.toggle('active-layer', kind === 'satellite');
+      if (!state.map || typeof L === 'undefined') return;
+
+      if (state.mapTileLayer) {
+        state.map.removeLayer(state.mapTileLayer);
+        state.mapTileLayer = null;
+      }
+      state.mapTileErrorCount = 0;
+      if (kind === 'satellite') {
+        state.mapTileLayer = L.tileLayer(
+          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+          { maxZoom: 19, attribution: 'Imagery &copy; Esri, Maxar, Earthstar Geographics, and the GIS User Community' }
+        );
+        setMapLoadStatus(navigator.onLine ? 'صور الأقمار الصناعية — تحميل عبر الإنترنت' : 'صور الأقمار الصناعية — دون اتصال، قد لا تتوفر البلاطات');
+      } else {
+        state.mapTileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19,
+          attribution: '&copy; OpenStreetMap contributors'
+        });
+        setMapLoadStatus(navigator.onLine ? 'الخريطة العادية — تحميل عبر الإنترنت' : 'دون إنترنت — قد تظهر البلاطات التي سبق عرضها فقط');
+      }
+      state.mapTileLayer.on('tileerror', () => {
+        state.mapTileErrorCount += 1;
+        if (state.mapTileErrorCount >= 2) {
+          setMapLoadStatus(navigator.onLine ? 'تعذر تحميل بعض صور الخريطة — تحقق من الاتصال' : 'لا توجد صور محفوظة لهذه المنطقة حالياً');
+        }
+      });
+      state.mapTileLayer.on('load', () => {
+        state.mapTileErrorCount = 0;
+        setMapLoadStatus(kind === 'satellite' ? 'صور الأقمار الصناعية' : 'الخريطة العادية');
+      });
+      state.mapTileLayer.addTo(state.map);
+    }
+
+    function updateMapEntities() {
+      if (!state.map || typeof L === 'undefined') return;
+      const m = state.map;
+      const Lyr = state.mapLayers;
+      const target = getActiveTarget();
+      const gpsReady = hasFreshGPS() && !state.gpsSignalLost;
+      const mapPos = gpsReady ? (state.mapUserPos || state.gps) : null;
+
+      if (mapPos && gpsReady) {
+        const pos = [mapPos.lat, mapPos.lon];
+        if (!Lyr.userMarker) {
+          Lyr.userMarker = L.circleMarker(pos, {
+            radius: 9,
+            color: '#FFFFFF',
+            weight: 3,
+            fillColor: '#2563EB',
+            fillOpacity: 1
+          }).addTo(m).bindPopup('<div dir="rtl">موقعك الحالي (GPS)</div>');
+        } else {
+          Lyr.userMarker.setLatLng(pos);
+        }
+
+        if (isGpsAccuracyValid(state.gps.accuracy)) {
+          if (!Lyr.accuracyCircle) {
+            Lyr.accuracyCircle = L.circle(pos, {
+              radius: state.gps.accuracy,
+              color: '#3B82F6',
+              weight: 1,
+              fillColor: '#3B82F6',
+              fillOpacity: 0.14
+            }).addTo(m);
+          } else {
+            Lyr.accuracyCircle.setLatLng(pos).setRadius(state.gps.accuracy);
+          }
+        } else if (Lyr.accuracyCircle) {
+          m.removeLayer(Lyr.accuracyCircle);
+          Lyr.accuracyCircle = null;
+        }
+      } else {
+        if (Lyr.userMarker) {
+          m.removeLayer(Lyr.userMarker);
+          Lyr.userMarker = null;
+        }
+        if (Lyr.accuracyCircle) {
+          m.removeLayer(Lyr.accuracyCircle);
+          Lyr.accuracyCircle = null;
+        }
+      }
+
+      if (target) {
+        const tPos = [target.lat, target.lon];
+        const targetIcon = L.divIcon({
+          className: '',
+          html: '<div style="width:28px;height:28px;border-radius:50%;background:#FF6B00;border:3px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,0.6);"></div>',
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        if (!Lyr.targetMarker) {
+          Lyr.targetMarker = L.marker(tPos, { icon: targetIcon })
+            .addTo(m)
+            .bindPopup(`<div dir="rtl"><strong>${escapeHtml(target.name)}</strong></div>`);
+        } else {
+          Lyr.targetMarker.setLatLng(tPos)
+            .setPopupContent(`<div dir="rtl"><strong>${escapeHtml(target.name)}</strong></div>`);
+        }
+      } else if (Lyr.targetMarker) {
+        m.removeLayer(Lyr.targetMarker);
+        Lyr.targetMarker = null;
+      }
+
+      if (mapPos && gpsReady && target) {
+        const pts = [[mapPos.lat, mapPos.lon], [target.lat, target.lon]];
+        if (!Lyr.line) {
+          Lyr.line = L.polyline(pts, {
+            color: '#FF6B00',
+            weight: 4,
+            dashArray: '10, 8'
+          }).addTo(m);
+        } else {
+          Lyr.line.setLatLngs(pts);
+        }
+      } else if (Lyr.line) {
+        m.removeLayer(Lyr.line);
+        Lyr.line = null;
+      }
+
+      if (state.trackPoints.length >= 2) {
+        const tPts = state.trackPoints.map(p => [p.lat, p.lon]);
+        if (!Lyr.trackLine) {
+          Lyr.trackLine = L.polyline(tPts, { color: '#22C55E', weight: 4 }).addTo(m);
+        } else {
+          Lyr.trackLine.setLatLngs(tPts);
+        }
+      } else if (Lyr.trackLine) {
+        m.removeLayer(Lyr.trackLine);
+        Lyr.trackLine = null;
+      }
+    }
+
+    function centerMapOnUser() {
+      const p = hasFreshGPS() ? (state.mapUserPos || state.gps) : null;
+      if (!state.map || !p) {
+        showToast('إشارة GPS غير متاحة حالياً');
+        return;
+      }
+      state.map.setView([p.lat, p.lon], 15);
+    }
+
+    function centerMapOnTarget() {
+      const t = getActiveTarget();
+      if (!state.map || !t) {
+        showToast('لم يتم اختيار وجهة');
+        return;
+      }
+      state.map.setView([t.lat, t.lon], 15);
+    }
+
+    function fitMapBoth() {
+      if (!state.map) return;
+      const t = getActiveTarget();
+      const p = hasFreshGPS() ? (state.mapUserPos || state.gps) : null;
+      if (p && t) {
+        state.map.fitBounds([[p.lat, p.lon], [t.lat, t.lon]], { padding: [50, 50] });
+      } else if (p) {
+        centerMapOnUser();
+      } else if (t) {
+        centerMapOnTarget();
+      }
+    }
+
+    function switchView(name) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+      document.getElementById(`view-${name}`).classList.add('active');
+      document.querySelector(`.nav-btn[data-tab="${name}"]`).classList.add('active');
+
+      if (name === 'map') {
+        ensureLeafletAndMap();
+        if (state.map) {
+          setTimeout(() => {
+            state.map.invalidateSize();
+            fitMapBoth();
+          }, 120);
+        }
+      }
+    }
+
+    async function toggleWakeLock() {
+      const btn = document.getElementById('btn-wakelock');
+      if (!('wakeLock' in navigator)) {
+        showToast('ميزة إبقاء الشاشة مضاءة غير مدعومة في هذا المتصفح');
+        return;
+      }
+      if (state.wakeLock) {
+        await state.wakeLock.release();
+        state.wakeLock = null;
+        btn.className = 'switch-btn off';
+        btn.textContent = 'متوقف';
+      } else {
+        try {
+          state.wakeLock = await navigator.wakeLock.request('screen');
+          btn.className = 'switch-btn on';
+          btn.textContent = 'مفعّل';
+          state.wakeLock.addEventListener('release', () => {
+            state.wakeLock = null;
+            btn.className = 'switch-btn off';
+            btn.textContent = 'متوقف';
+          });
+        } catch {
+          showToast('تعذر تفعيل إبقاء الشاشة مضاءة');
+        }
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredInstallPrompt = e;
+      document.getElementById('btn-install-pwa').style.display = 'inline-flex';
+    });
+
+    async function installPWA() {
+      if (!state.deferredInstallPrompt) return;
+      state.deferredInstallPrompt.prompt();
+      await state.deferredInstallPrompt.userChoice;
+      state.deferredInstallPrompt = null;
+      document.getElementById('btn-install-pwa').style.display = 'none';
+    }
+
+    function registerServiceWorker() {
+      const diagSw = document.getElementById('diag-sw');
+      if (!('serviceWorker' in navigator)) {
+        diagSw.textContent = 'التخزين دون إنترنت (Service Worker): غير مدعوم في هذا المتصفح.';
+        return;
+      }
+      if (!isSecureAppContext()) {
+        diagSw.textContent = 'التخزين دون إنترنت (Service Worker): يتطلب اتصال HTTPS.';
+        return;
+      }
+      window.addEventListener('load', () => {
+        navigator.serviceWorker
+          .register('./sw.js', { scope: './' })
+          .then((reg) => {
+            diagSw.textContent = `التخزين دون إنترنت (Service Worker): مفعّل (${reg.scope})`;
+          })
+          .catch((err) => {
+            diagSw.textContent = `التخزين دون إنترنت (Service Worker): تعذر التفعيل (${err.message})`;
+          });
+      });
+    }
+
+    window.addEventListener('online', () => {
+      updateNetworkPill();
+      updateMapOfflineState();
+      if (document.getElementById('view-map').classList.contains('active')) {
+        ensureLeafletAndMap();
+      }
+    });
+    window.addEventListener('offline', () => { updateNetworkPill(); updateMapOfflineState(); });
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        checkGpsFreshness();
+        startGPS(); // the watch can silently die while the page is hidden / screen locked
+        if (state.rawCompassHeading !== null && !hasFreshCompass()) {
+          clearCompassReading('waiting');
+        }
+      }
+    });
+
+    checkSecureContext();
+    buildCompassDial();
+    registerServiceWorker();
+    loadStorage();
+    updateNetworkPill();
+    updateAllUI();
+    startGPS();
+    setInterval(gpsWatchdog, 5000);
+    try {
+      if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'geolocation' }).then((p) => {
+          p.addEventListener('change', () => { if (p.state !== 'denied') startGPS(); });
+        }).catch(() => {});
+      }
+    } catch { /* Permissions API unavailable */ }
+    initCompass();
+    requestAnimationFrame(animationLoop);
+  </script>
+</body>
+</html>
